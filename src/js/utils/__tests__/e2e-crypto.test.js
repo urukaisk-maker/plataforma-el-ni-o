@@ -3,13 +3,7 @@
  * Requiere Web Crypto API (polyfill en setup.js)
  */
 
-import {
-  generateKey,
-  exportKey,
-  importKey,
-  encryptMessage,
-  decryptMessage,
-} from '../e2e-crypto.js';
+import { generateKey, exportKey, importKey, encryptMessage, decryptMessage } from '../e2e-crypto.js';
 
 describe('e2e-crypto', () => {
   test('genera clave valida', async () => {

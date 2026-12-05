@@ -5,7 +5,7 @@
 // ==========================================
 
 import { supabase, supabaseDisponible, obtenerUsuarioActual } from '../utils/supabase-client.js';
-import { getItem, setItem } from '../utils/storage-adapter.js';
+import { getItem } from '../utils/storage-adapter.js';
 
 // Claves de localStorage que se sincronizan
 const CLAVES_SYNC = {
@@ -30,13 +30,17 @@ let listeners = [];
 export function onSyncChange(callback) {
   listeners.push(callback);
   return () => {
-    listeners = listeners.filter((l) => l !== callback);
+    listeners = listeners.filter(l => l !== callback);
   };
 }
 
 function notificarListeners(estado) {
-  listeners.forEach((cb) => {
-    try { cb(estado); } catch { /* ignorar */ }
+  listeners.forEach(cb => {
+    try {
+      cb(estado);
+    } catch {
+      /* ignorar */
+    }
   });
 }
 
@@ -105,7 +109,7 @@ async function subirProgreso(userId) {
   const playerId = typeof player === 'string' ? player : player.id;
 
   // Buscar el jugador actual en los datos
-  const jugador = datos.players.find((p) => p.id === playerId);
+  const jugador = datos.players.find(p => p.id === playerId);
   if (!jugador) return 0;
 
   // Preparar fila para Supabase
@@ -125,9 +129,7 @@ async function subirProgreso(userId) {
     updated_at: new Date().toISOString(),
   };
 
-  const { error } = await supabase
-    .from('progress')
-    .upsert(fila, { onConflict: 'profile_id' });
+  const { error } = await supabase.from('progress').upsert(fila, { onConflict: 'profile_id' });
 
   if (error) {
     console.error('[Sync] Error subiendo progreso:', error.message);
@@ -142,13 +144,11 @@ async function subirProgreso(userId) {
 // ==========================================
 
 async function registrarActividad(userId, tipo, datos = {}) {
-  const { error } = await supabase
-    .from('activity')
-    .insert({
-      profile_id: userId,
-      event_type: tipo,
-      event_data: datos,
-    });
+  const { error } = await supabase.from('activity').insert({
+    profile_id: userId,
+    event_type: tipo,
+    event_data: datos,
+  });
 
   if (error) {
     console.warn('[Sync] Error registrando actividad:', error.message);

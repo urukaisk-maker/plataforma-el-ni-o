@@ -1,11 +1,7 @@
 import { renderMissions } from './ui/missions-view.js';
 import { renderMemories } from './ui/memories-view.js';
 import { renderYoutubeResults } from './ui/youtube-view.js';
-import {
-  dailyLogin,
-  playMusic,
-  unlockSurpriseEarly,
-} from './services/gamification-service.js';
+import { dailyLogin, playMusic, unlockSurpriseEarly } from './services/gamification-service.js';
 import {
   showLevelUpNotification,
   showBadgeUnlockedNotification,
@@ -152,8 +148,10 @@ const OWNER_SECRET = 'ELNINO-ADMIN-24JUN';
 // acceso secreto: clic en la marca varias veces para abrir el modal
 const brand = document.querySelector('.brand');
 let brandClicks = 0;
+let brandClickTimer = null;
 brand?.addEventListener('click', () => {
   brandClicks++;
+  clearTimeout(brandClickTimer);
   if (brandClicks >= 7) {
     if (adminModal) {
       adminModal.setAttribute('aria-hidden', 'false');
@@ -162,8 +160,9 @@ brand?.addEventListener('click', () => {
       if (adminMessage) adminMessage.textContent = '';
     }
     brandClicks = 0;
+    return;
   }
-  setTimeout(() => (brandClicks = 0), 3000);
+  brandClickTimer = setTimeout(() => (brandClicks = 0), 3000);
 });
 
 adminUnlockAction?.addEventListener('click', () => {
@@ -177,6 +176,16 @@ adminUnlockAction?.addEventListener('click', () => {
     }
     showUnlockButton();
     unlockSurpriseButton();
+
+    // Registrar desbloqueo de sorpresa en gamificación
+    const surpriseResult = unlockSurpriseEarly();
+    if (surpriseResult.newBadges.length > 0) {
+      surpriseResult.newBadges.forEach(badge => showBadgeUnlockedNotification(badge));
+    }
+    if (surpriseResult.levelUp) {
+      showLevelUpNotification(surpriseResult.oldLevel, surpriseResult.newLevel);
+    }
+    showXPGainedNotification(surpriseResult.xpGained);
   } else {
     if (adminMessage) adminMessage.textContent = 'Clave incorrecta.';
   }
@@ -388,33 +397,6 @@ if (audioButtons.length && introAudio) {
   });
 }
 
-// Integrar con el desbloqueo de sorpresa
-adminUnlockAction?.addEventListener('click', () => {
-  const val = adminSecretInput?.value || '';
-  if (val === OWNER_SECRET) {
-    localStorage.setItem('elnino_owner', '1');
-    if (adminMessage) adminMessage.textContent = 'Acceso concedido. Sorpresa desbloqueada.';
-    if (adminModal) {
-      adminModal.setAttribute('aria-hidden', 'true');
-      adminModal.style.display = 'none';
-    }
-    showUnlockButton();
-    unlockSurpriseButton();
-
-    // Registrar desbloqueo de sorpresa en gamificación
-    const surpriseResult = unlockSurpriseEarly();
-    if (surpriseResult.newBadges.length > 0) {
-      surpriseResult.newBadges.forEach(badge => showBadgeUnlockedNotification(badge));
-    }
-    if (surpriseResult.levelUp) {
-      showLevelUpNotification(surpriseResult.oldLevel, surpriseResult.newLevel);
-    }
-    showXPGainedNotification(surpriseResult.xpGained);
-  } else {
-    if (adminMessage) adminMessage.textContent = 'Clave incorrecta.';
-  }
-});
-
 // ==================== OFFLINE HANDLING ====================
 
 if (!isOnline()) {
@@ -511,7 +493,7 @@ document.getElementById('shareReferralBtn')?.addEventListener('click', () => {
 
 // ==================== AUTO-HIDE FLOATING BUTTONS ====================
 
-(function() {
+(function () {
   const container = document.querySelector('.floating-buttons');
   if (!container) return;
 

@@ -141,12 +141,14 @@ export function startOnboarding(onComplete) {
     if (action === 'selectMascot') {
       return `
         <div class="onboarding-mascot-grid">
-          ${MASCOTS.map(m => `
+          ${MASCOTS.map(
+            m => `
             <button type="button" class="onboarding-mascot-btn" data-mascot="${m.id}" style="border-color:${m.color}">
               <span style="font-size:2rem;">${m.emoji}</span>
               <strong>${m.name}</strong>
             </button>
-          `).join('')}
+          `
+          ).join('')}
         </div>
       `;
     }

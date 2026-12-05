@@ -1,4 +1,4 @@
-﻿﻿ï»¿<!DOCTYPE html>
+﻿﻿ï»¿<!doctype html>
 <html lang="es">
   <head>
     <meta charset="UTF-8" />
@@ -6,9 +6,15 @@
     <meta name="theme-color" content="#00f5ff" />
     <link rel="manifest" href="./manifest.json" />
     <title>Cuentos Interactivos | El NiÃ±o</title>
-    <meta name="description" content="Biblioteca de Cuentos interactivos gamer. Elige tu propia aventura, resuelve Misiones y gana XP en la plataforma de El NiÃ±o." />
+    <meta
+      name="description"
+      content="Biblioteca de Cuentos interactivos gamer. Elige tu propia aventura, resuelve Misiones y gana XP en la plataforma de El NiÃ±o."
+    />
     <meta property="og:title" content="Cuentos Interactivos | El NiÃ±o" />
-    <meta property="og:description" content="Biblioteca de Cuentos interactivos gamer. Aventuras, Misiones y quizzes para ganar XP." />
+    <meta
+      property="og:description"
+      content="Biblioteca de Cuentos interactivos gamer. Aventuras, Misiones y quizzes para ganar XP."
+    />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://silly-boba-dc057e.netlify.app/cuentos.html" />
     <meta property="og:image" content="https://silly-boba-dc057e.netlify.app/icon-512.png" />
@@ -16,13 +22,22 @@
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Inter:wght@400;500;700;800&display=swap"
+      rel="stylesheet"
+    />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <link rel="stylesheet" href="./src/styles/main.css" />
   </head>
   <body>
     <div class="video-background">
-      <iframe class="video-background__video" src="https://www.youtube.com/embed/pjnwYRwUA08?mute=1&autoplay=1&loop=1&playlist=pjnwYRwUA08&controls=0&showinfo=0&rel=0&modestbranding=1&playsinline=1&enablejsapi=1" title="Video de fondo gamer" allow="autoplay; encrypted-media" loading="lazy"></iframe>
+      <iframe
+        class="video-background__video"
+        src="https://www.youtube.com/embed/pjnwYRwUA08?mute=1&autoplay=1&loop=1&playlist=pjnwYRwUA08&controls=0&showinfo=0&rel=0&modestbranding=1&playsinline=1&enablejsapi=1"
+        title="Video de fondo gamer"
+        allow="autoplay; encrypted-media"
+        loading="lazy"
+      ></iframe>
       <div class="video-background__overlay"></div>
     </div>
     <div class="app-shell">
@@ -31,7 +46,13 @@
           <span class="brand__icon">E.N.</span>
           <span class="brand__tagline">Tu aventura Ã©pica comienza aquÃ­, El NiÃ±o </span>
         </a>
-        <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav" aria-label="Abrir menÃº">
+        <button
+          class="nav-toggle"
+          id="navToggle"
+          aria-expanded="false"
+          aria-controls="mainNav"
+          aria-label="Abrir menÃº"
+        >
           <span></span><span></span><span></span>
         </button>
         <nav class="main-nav" id="mainNav" aria-label="NavegaciÃ³n principal">
@@ -54,10 +75,11 @@
       <main>
         <section class="hero section">
           <div class="hero__content">
-            <p class="eyebrow"> Biblioteca gamer activada</p>
+            <p class="eyebrow">Biblioteca gamer activada</p>
             <h1>Cuentos <span>Interactivos</span></h1>
             <p class="hero__description">
-              AdÃ©ntrate en mundos pixelados donde cada elecciÃ³n cuenta. Resuelve acertijos, derrota jefes de historia y desbloquea finales secretos mientras ganas XP para tu perfil de jugador.
+              AdÃ©ntrate en mundos pixelados donde cada elecciÃ³n cuenta. Resuelve acertijos, derrota jefes de historia
+              y desbloquea finales secretos mientras ganas XP para tu perfil de jugador.
             </p>
             <div class="hero__actions">
               <a class="button button--primary" href="#storyLibrary">Explorar📚 Cuentos</a>
@@ -66,12 +88,16 @@
           </div>
           <div class="player-card" aria-label="Tarjeta del lector">
             <div class="player-card__rank">Lector</div>
-            <div class="player-card__avatar"><span style="font-size:3rem"></span></div>
+            <div class="player-card__avatar"><span style="font-size: 3rem"></span></div>
             <h2>Nivel Narrativo</h2>
             <p>Cada pÃ¡gina que avanzas es una misiÃ³n completada.</p>
             <div class="stats-grid">
-              <div><span class="stat-card__value" id="heroStories">0</span><span class="stat-card__label">Cuentos</span></div>
-              <div><span class="stat-card__value" id="heroXp">0</span><span class="stat-card__label">XP total</span></div>
+              <div>
+                <span class="stat-card__value" id="heroStories">0</span><span class="stat-card__label">Cuentos</span>
+              </div>
+              <div>
+                <span class="stat-card__value" id="heroXp">0</span><span class="stat-card__label">XP total</span>
+              </div>
             </div>
           </div>
         </section>
@@ -80,13 +106,18 @@
           <div class="section-heading">
             <p class="eyebrow">Sistema de aventuras</p>
             <h2>Como funcionan los Cuentos</h2>
-            <p>Cada historia es una campaÃ±a con mÃºltiples rutas. Tu decides el destino del protagonista y acumulas recompensas.</p>
+            <p>
+              Cada historia es una campaÃ±a con mÃºltiples rutas. Tu decides el destino del protagonista y acumulas
+              recompensas.
+            </p>
           </div>
           <div class="feature-grid">
             <div class="feature-card">
               <span class="feature-card__icon"></span>
               <h3>Elige tu camino</h3>
-              <p>En cada capÃ­tulo decides entre 2 o 3 opciones. No hay decisiones incorrectas, solo historias distintas.</p>
+              <p>
+                En cada capÃ­tulo decides entre 2 o 3 opciones. No hay decisiones incorrectas, solo historias distintas.
+              </p>
             </div>
             <div class="feature-card">
               <span class="feature-card__icon"></span>
@@ -110,7 +141,10 @@
           <div class="section-heading">
             <p class="eyebrow">ColecciÃ³n narrativa</p>
             <h2>Biblioteca de aventuras</h2>
-            <p>Selecciona una historia para comenzar tu campaÃ±a. Las marcadas con  tienen finales secretos descubiertos por la comunidad.</p>
+            <p>
+              Selecciona una historia para comenzar tu campaÃ±a. Las marcadas con tienen finales secretos descubiertos
+              por la comunidad.
+            </p>
           </div>
           <div class="story-library" id="storyLibrary"></div>
         </section>
@@ -131,29 +165,52 @@
             <p>El equipo de Urukais Klick estÃ¡ escribiendo nuevas campaÃ±as temÃ¡ticas para ampliar la biblioteca.</p>
           </div>
           <div class="feature-grid">
-            <div class="feature-card" style="opacity:0.75">
+            <div class="feature-card" style="opacity: 0.75">
               <span class="feature-card__icon"></span>
               <h3>La Odisea del CÃ³smico</h3>
-              <p>PrÃ³ximamente  Explora nebulosas, repara tu nave y encuentra un planeta habitable antes de que el oxÃ­geno se agote.</p>
+              <p>
+                PrÃ³ximamente Explora nebulosas, repara tu nave y encuentra un planeta habitable antes de que el
+                oxÃ­geno se agote.
+              </p>
             </div>
-            <div class="feature-card" style="opacity:0.75">
+            <div class="feature-card" style="opacity: 0.75">
               <span class="feature-card__icon"></span>
               <h3>El Ãltimo GuardiÃ¡n</h3>
-              <p>PrÃ³ximamente  Un dragÃ³n ancestral despierta. Tu aldea depende de que aprendas el arte de la diplomacia o la espada.</p>
+              <p>
+                PrÃ³ximamente Un dragÃ³n ancestral despierta. Tu aldea depende de que aprendas el arte de la diplomacia
+                o la espada.
+              </p>
             </div>
-            <div class="feature-card" style="opacity:0.75">
+            <div class="feature-card" style="opacity: 0.75">
               <span class="feature-card__icon"></span>
               <h3>Protocolo NiÃ±o</h3>
-              <p>PrÃ³ximamente  En un futuro cyberpunk, un niÃ±o hacker descubre un cÃ³digo que puede cambiar la red mundial.</p>
+              <p>
+                PrÃ³ximamente En un futuro cyberpunk, un niÃ±o hacker descubre un cÃ³digo que puede cambiar la red
+                mundial.
+              </p>
             </div>
           </div>
         </section>
       </main>
 
       <div class="floating-buttons">
-        <button class="floating-button floating-button--install" type="button" id="installPWA" aria-label="Instalar app" title="Instalar app"></button>
-        <button class="floating-button floating-button--music" type="button" id="openMusicApp" aria-label="Abrir app de mÃºsica" title="App de mÃºsica"></button>
-        <button class="floating-button" type="button" id="scrollToTop" aria-label="Subir arriba" title="Subir arriba">⬆️</button>
+        <button
+          class="floating-button floating-button--install"
+          type="button"
+          id="installPWA"
+          aria-label="Instalar app"
+          title="Instalar app"
+        ></button>
+        <button
+          class="floating-button floating-button--music"
+          type="button"
+          id="openMusicApp"
+          aria-label="Abrir app de mÃºsica"
+          title="App de mÃºsica"
+        ></button>
+        <button class="floating-button" type="button" id="scrollToTop" aria-label="Subir arriba" title="Subir arriba">
+          ⬆️
+        </button>
       </div>
 
       <footer class="site-footer">
@@ -162,7 +219,10 @@
             <span class="brand__icon">EN</span>
             <span class="brand__text">El NiÃ±o</span>
           </a>
-          <p>Plataforma gamer familiar creada para celebrar un cumpleaÃ±os con Misiones, Recuerdos, videos y Sorpresas digitales.</p>
+          <p>
+            Plataforma gamer familiar creada para celebrar un cumpleaÃ±os con Misiones, Recuerdos, videos y Sorpresas
+            digitales.
+          </p>
         </div>
         <div class="site-footer__grid">
           <div>
@@ -184,35 +244,54 @@
             <a href="./privacidad.html">🔒 Privacidad</a>
             <a href="./terminos.html"> TÃ©rminos</a>
             <a href="./cookies.html">🍪 Cookies</a>
-            <a class="footer-download" href="https://github.com/urukaisk-maker/plataforma-el-ni-o/archive/refs/heads/main.zip" download title="Descargar el proyecto con dedicatoria para El NiÃ±o"> Descargar proyecto El NiÃ±o</a>
+            <a
+              class="footer-download"
+              href="https://github.com/urukaisk-maker/plataforma-el-ni-o/archive/refs/heads/main.zip"
+              download
+              title="Descargar el proyecto con dedicatoria para El NiÃ±o"
+            >
+              Descargar proyecto El NiÃ±o</a
+            >
           </div>
           <div>
             <h3>☕ Apoya el proyecto</h3>
-            <a href="https://www.buymeacoffee.com/urukais" target="_blank" rel="noopener noreferrer">🍵 Buy Me a Coffee</a>
+            <a href="https://www.buymeacoffee.com/urukais" target="_blank" rel="noopener noreferrer"
+              >🍵 Buy Me a Coffee</a
+            >
             <a href="https://ko-fi.com/urukais" target="_blank" rel="noopener noreferrer">❤️ Ko-fi</a>
             <a href="./docs/ARQUITECTURA_BACKEND.md">🏛️ Arquitectura futura</a>
-            <a href="https://github.com/urukaisk-maker/plataforma-el-ni-o" target="_blank" rel="noopener noreferrer">💻 GitHub</a>
+            <a href="https://github.com/urukaisk-maker/plataforma-el-ni-o" target="_blank" rel="noopener noreferrer"
+              >💻 GitHub</a
+            >
           </div>
         </div>
         <div class="site-footer__bottom">
           <span class="site-footer__copyright"> 2026 El NiÃ±o. Todos los derechos reservados.</span>
-          <span><a href="https://silly-boba-dc057e.netlify.app/" target="_blank" rel="noopener noreferrer">Desarrollado por Urukais Klick</a></span>
+          <span
+            ><a href="https://silly-boba-dc057e.netlify.app/" target="_blank" rel="noopener noreferrer"
+              >Desarrollado por Urukais Klick</a
+            ></span
+          >
         </div>
       </footer>
     </div>
 
     <script>
-      document.getElementById('scrollToTop').addEventListener('click', () => { window.scrollTo({ top: 0, behavior: 'smooth' }); });
-      document.getElementById('openMusicApp').addEventListener('click', () => { window.open('./servidor%20Urukais/musica.html', 'musicaUrukais', 'width=1200,height=760,noopener,noreferrer'); });
+      document.getElementById('scrollToTop').addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+      document.getElementById('openMusicApp').addEventListener('click', () => {
+        window.open('./servidor%20Urukais/musica.html', 'musicaUrukais', 'width=1200,height=760,noopener,noreferrer');
+      });
     </script>
     <script type="importmap">
-{
-  "imports": {
-    "@supabase/supabase-js": "https://esm.sh/@supabase/supabase-js@2.116.0"
-  }
-}
-</script>
-<script type="module">
+      {
+        "imports": {
+          "@supabase/supabase-js": "https://esm.sh/@supabase/supabase-js@2.116.0"
+        }
+      }
+    </script>
+    <script type="module">
       import { renderStoryLibrary } from './src/js/ui/story-view.js';
       import { getReadingStats } from './src/js/services/story-engine.js';
       renderStoryLibrary(document.getElementById('storyLibrary'));

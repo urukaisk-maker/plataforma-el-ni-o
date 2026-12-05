@@ -83,7 +83,11 @@ function logEmotion(emotion, session) {
     // Silencioso
   }
 
-  logActivity('emotion', `Estado: ${emotion}`, `Error rate: ${(session.errors / Math.max(session.total, 1)).toFixed(2)}`);
+  logActivity(
+    'emotion',
+    `Estado: ${emotion}`,
+    `Error rate: ${(session.errors / Math.max(session.total, 1)).toFixed(2)}`
+  );
 }
 
 function getEmotionLog() {

@@ -47,7 +47,9 @@ export function supabaseDisponible() {
  */
 export async function obtenerUsuarioActual() {
   if (!supabase) return null;
-  const { data: { user } } = await supabase.auth.getUser();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
   return user;
 }
 
@@ -63,10 +65,6 @@ export async function cerrarSesion() {
 // LOG DE ESTADO
 // ==========================================
 
-if (typeof console !== 'undefined') {
-  if (supabaseConfigurado) {
-    console.log('[Supabase] Cliente configurado correctamente');
-  } else {
-    console.warn('[Supabase] Sin credenciales - modo solo local');
-  }
+if (typeof console !== 'undefined' && !supabaseConfigurado) {
+  console.warn('[Supabase] Sin credenciales - modo solo local');
 }

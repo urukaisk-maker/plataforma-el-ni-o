@@ -1,11 +1,11 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Concursos y Olimpiadas | El NiÃ±o</title>
     <link rel="stylesheet" href="./src/styles/main.css" />
-    <link rel="icon" type="image/png" href="./favicon.png" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   </head>
   <body>
     <div id="app">
@@ -34,13 +34,13 @@
     </div>
 
     <script type="importmap">
-{
-  "imports": {
-    "@supabase/supabase-js": "https://esm.sh/@supabase/supabase-js@2.116.0"
-  }
-}
-</script>
-<script type="module">
+      {
+        "imports": {
+          "@supabase/supabase-js": "https://esm.sh/@supabase/supabase-js@2.116.0"
+        }
+      }
+    </script>
+    <script type="module">
       import { getActiveContests, getParticipation, getContestResult } from './src/js/services/contest-engine.js';
 
       const contests = getActiveContests();
@@ -49,10 +49,11 @@
       if (contests.length === 0) {
         container.innerHTML = '<p>No hay concursos activos en este momento. Vuelve pronto!</p>';
       } else {
-        container.innerHTML = contests.map(c => {
-          const participation = getParticipation(c.id);
-          const completed = participation?.completed;
-          return `
+        container.innerHTML = contests
+          .map(c => {
+            const participation = getParticipation(c.id);
+            const completed = participation?.completed;
+            return `
             <div class="contest-card">
               <div class="contest-card__header">
                 <span class="contest-card__badge">${c.subject}</span>
@@ -65,19 +66,23 @@
                 <span>ð ${c.xpReward} XP</span>
                 <span>ð Hasta ${new Date(c.endDate).toLocaleDateString('es-ES')}</span>
               </div>
-              ${completed
-                ? `<button class="button button--secondary" onclick="showResult('${c.id}')">Ver resultado</button>`
-                : `<a href="./concurso.html?id=${c.id}" class="button button--primary">Participar</a>`
+              ${
+                completed
+                  ? `<button class="button button--secondary" onclick="showResult('${c.id}')">Ver resultado</button>`
+                  : `<a href="./concurso.html?id=${c.id}" class="button button--primary">Participar</a>`
               }
             </div>
           `;
-        }).join('');
+          })
+          .join('');
       }
 
-      window.showResult = (contestId) => {
+      window.showResult = contestId => {
         const result = getContestResult(contestId);
         if (result) {
-          alert(`Puntuacion: ${result.score}/${result.total}\nTiempo: ${Math.floor(result.timeMs / 1000)}s\nXP ganada: ${result.xpEarned}`);
+          alert(
+            `Puntuacion: ${result.score}/${result.total}\nTiempo: ${Math.floor(result.timeMs / 1000)}s\nXP ganada: ${result.xpEarned}`
+          );
         }
       };
     </script>

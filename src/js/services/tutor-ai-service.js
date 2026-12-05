@@ -194,15 +194,24 @@ export async function askTutor(question, personalityId = 'drako') {
   const responses = DEMO_RESPONSES[category] || DEMO_RESPONSES.default;
   const lastKey = 'elnino_tutor_last_' + category;
   let lastIndex = -1;
-  try { lastIndex = parseInt(localStorage.getItem(lastKey), 10); } catch { /* no-op */ }
+  try {
+    lastIndex = parseInt(localStorage.getItem(lastKey), 10);
+  } catch {
+    /* no-op */
+  }
   let idx;
   if (responses.length > 1) {
-    do { idx = Math.floor(Math.random() * responses.length); }
-    while (idx === lastIndex);
+    do {
+      idx = Math.floor(Math.random() * responses.length);
+    } while (idx === lastIndex);
   } else {
     idx = 0;
   }
-  try { localStorage.setItem(lastKey, String(idx)); } catch { /* no-op */ }
+  try {
+    localStorage.setItem(lastKey, String(idx));
+  } catch {
+    /* no-op */
+  }
   const responseText = responses[idx];
 
   // Añadir toque de personalidad
@@ -247,7 +256,11 @@ export function clearTutorHistory() {
   localStorage.removeItem(TUTOR_KEY);
   // Limpiar indices de anti-repeticion
   Object.keys(DEMO_RESPONSES).forEach(cat => {
-    try { localStorage.removeItem('elnino_tutor_last_' + cat); } catch { /* no-op */ }
+    try {
+      localStorage.removeItem('elnino_tutor_last_' + cat);
+    } catch {
+      /* no-op */
+    }
   });
 }
 

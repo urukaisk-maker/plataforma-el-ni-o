@@ -27,6 +27,7 @@ GET /leaderboard
 ```
 
 **Response 200**
+
 ```json
 {
   "players": [
@@ -46,10 +47,11 @@ GET /leaderboard
 ```
 
 **Query params**
-| Param | Type | Default | Descripción |
-|-------|------|---------|-------------|
-| `limit` | integer | 10 | Máximo resultados |
-| `period` | string | `all` | `all`, `week`, `month` |
+
+| Param    | Type    | Default | Descripción            |
+| -------- | ------- | ------- | ---------------------- |
+| `limit`  | integer | 10      | Máximo resultados      |
+| `period` | string  | `all`   | `all`, `week`, `month` |
 
 ---
 
@@ -60,6 +62,7 @@ GET /players/:id
 ```
 
 **Response 200**
+
 ```json
 {
   "id": "uuid",
@@ -84,6 +87,7 @@ GET /players/:id
 ```
 
 **Response 404**
+
 ```json
 { "error": "Player not found" }
 ```
@@ -97,6 +101,7 @@ GET /photos
 ```
 
 **Response 200**
+
 ```json
 {
   "photos": [
@@ -117,11 +122,12 @@ GET /photos
 ```
 
 **Query params**
-| Param | Type | Default | Descripción |
-|-------|------|---------|-------------|
-| `limit` | integer | 20 | Máximo resultados |
-| `cursor` | string | — | Paginación cursor-based |
-| `tag` | string | — | Filtrar por etiqueta |
+
+| Param    | Type    | Default | Descripción             |
+| -------- | ------- | ------- | ----------------------- |
+| `limit`  | integer | 20      | Máximo resultados       |
+| `cursor` | string  | —       | Paginación cursor-based |
+| `tag`    | string  | —       | Filtrar por etiqueta    |
 
 ---
 
@@ -132,6 +138,7 @@ GET /missions
 ```
 
 **Response 200**
+
 ```json
 {
   "missions": [
@@ -157,6 +164,7 @@ GET /timeline
 ```
 
 **Response 200**
+
 ```json
 {
   "events": [
@@ -175,12 +183,13 @@ GET /timeline
 
 ## Rate Limiting
 
-| Tipo | Límite |
-|------|--------|
-| Lectura (GET) | 100 req/min por IP |
+| Tipo                 | Límite               |
+| -------------------- | -------------------- |
+| Lectura (GET)        | 100 req/min por IP   |
 | Escritura (POST/PUT) | 20 req/min por token |
 
 **Headers de respuesta**
+
 ```
 X-RateLimit-Limit: 100
 X-RateLimit-Remaining: 87
@@ -191,16 +200,17 @@ X-RateLimit-Reset: 1716975600
 
 ## Errores
 
-| Código | Significado |
-|--------|-------------|
-| 400 | Bad Request — parámetros inválidos |
-| 401 | Unauthorized — token inválido o ausente |
-| 403 | Forbidden — sin permisos para esta acción |
-| 404 | Not Found — recurso no existe |
-| 429 | Too Many Requests — rate limit excedido |
-| 500 | Internal Server Error |
+| Código | Significado                               |
+| ------ | ----------------------------------------- |
+| 400    | Bad Request — parámetros inválidos        |
+| 401    | Unauthorized — token inválido o ausente   |
+| 403    | Forbidden — sin permisos para esta acción |
+| 404    | Not Found — recurso no existe             |
+| 429    | Too Many Requests — rate limit excedido   |
+| 500    | Internal Server Error                     |
 
 **Formato de error**
+
 ```json
 {
   "error": "RATE_LIMIT_EXCEEDED",
@@ -220,6 +230,7 @@ POST /webhooks/subscribe
 ```
 
 **Body**
+
 ```json
 {
   "url": "https://tu-backend.com/webhook",
@@ -230,5 +241,5 @@ POST /webhooks/subscribe
 
 ---
 
-*Documento creado por Manuel Casimiro Carrasco, Desarrollador Web*
-*Plataforma El Niño — 2026*
+_Documento creado por Manuel Casimiro Carrasco, Desarrollador Web_
+_Plataforma El Niño — 2026_

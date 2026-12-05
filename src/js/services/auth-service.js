@@ -14,13 +14,17 @@ let listeners = [];
 export function onAuthChange(callback) {
   listeners.push(callback);
   return () => {
-    listeners = listeners.filter((l) => l !== callback);
+    listeners = listeners.filter(l => l !== callback);
   };
 }
 
 function notificar(user) {
-  listeners.forEach((cb) => {
-    try { cb(user); } catch { /* ignorar */ }
+  listeners.forEach(cb => {
+    try {
+      cb(user);
+    } catch {
+      /* ignorar */
+    }
   });
 }
 
@@ -78,7 +82,9 @@ export async function cerrarSesion() {
 
 export async function obtenerUsuario() {
   if (!supabase) return null;
-  const { data: { user } } = await supabase.auth.getUser();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
   return user;
 }
 
@@ -109,16 +115,14 @@ export async function crearPerfil(datos) {
     familyId = familia.id;
   }
 
-  const { error } = await supabase
-    .from('profiles')
-    .insert({
-      id: user.id,
-      family_id: familyId,
-      display_name: datos.display_name,
-      role: datos.role || 'child',
-      birth_year: datos.birth_year || null,
-      language: datos.language || 'es',
-    });
+  const { error } = await supabase.from('profiles').insert({
+    id: user.id,
+    family_id: familyId,
+    display_name: datos.display_name,
+    role: datos.role || 'child',
+    birth_year: datos.birth_year || null,
+    language: datos.language || 'es',
+  });
 
   if (error) return { ok: false, error: error.message };
   return { ok: true, familyId };
@@ -133,11 +137,7 @@ export async function obtenerPerfil() {
   const user = await obtenerUsuario();
   if (!user) return null;
 
-  const { data, error } = await supabase
-    .from('profiles')
-    .select('*')
-    .eq('id', user.id)
-    .maybeSingle();
+  const { data, error } = await supabase.from('profiles').select('*').eq('id', user.id).maybeSingle();
 
   if (error) return null;
   return data;

@@ -8,13 +8,13 @@
 
 ### Componentes
 
-| Capa | Tecnología | Estado |
-|------|-----------|--------|
-| STT (voz → texto) | Web Speech API (`SpeechRecognition`) | ✅ Funcional en Chrome/Edge |
-| STT avanzado | OpenAI Whisper API | 📋 Documentado (requiere API key) |
-| LLM (chat) | OpenAI GPT-4o-mini / Claude Haiku | 📋 Documentado (requiere API key) |
-| TTS (texto → voz) | Web Speech API (`speechSynthesis`) | ✅ Funcional |
-| TTS avanzado | ElevenLabs / OpenAI TTS | 📋 Documentado |
+| Capa              | Tecnología                           | Estado                            |
+| ----------------- | ------------------------------------ | --------------------------------- |
+| STT (voz → texto) | Web Speech API (`SpeechRecognition`) | ✅ Funcional en Chrome/Edge       |
+| STT avanzado      | OpenAI Whisper API                   | 📋 Documentado (requiere API key) |
+| LLM (chat)        | OpenAI GPT-4o-mini / Claude Haiku    | 📋 Documentado (requiere API key) |
+| TTS (texto → voz) | Web Speech API (`speechSynthesis`)   | ✅ Funcional                      |
+| TTS avanzado      | ElevenLabs / OpenAI TTS              | 📋 Documentado                    |
 
 ### Flujo completo (producción)
 
@@ -34,12 +34,12 @@ Reproduce en altavoz
 
 ### Coste estimado (producción)
 
-| Servicio | Uso estimado | Coste/mes |
-|----------|-------------|-----------|
-| Whisper | 1000 minutos | ~$1.00 |
-| GPT-4o-mini | 50K tokens | ~$0.50 |
-| OpenAI TTS | 1000 minutos | ~$1.50 |
-| **Total** | | **~$3.00/mes** |
+| Servicio    | Uso estimado | Coste/mes      |
+| ----------- | ------------ | -------------- |
+| Whisper     | 1000 minutos | ~$1.00         |
+| GPT-4o-mini | 50K tokens   | ~$0.50         |
+| OpenAI TTS  | 1000 minutos | ~$1.50         |
+| **Total**   |              | **~$3.00/mes** |
 
 ### Implementación stub → producción
 
@@ -54,16 +54,16 @@ async function askTutorProduction(question, personalityId) {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
-      'Authorization': `Bearer ${OPENAI_API_KEY}`,
+      Authorization: `Bearer ${OPENAI_API_KEY}`,
     },
     body: JSON.stringify({
       model: 'gpt-4o-mini',
       messages: [
         {
           role: 'system',
-          content: `Eres ${personality.name}, un tutor ${personality.tone} para niños de 6-12 años. Explica conceptos de forma sencilla, usa emojis y sé animado. Máximo 3 frases.`
+          content: `Eres ${personality.name}, un tutor ${personality.tone} para niños de 6-12 años. Explica conceptos de forma sencilla, usa emojis y sé animado. Máximo 3 frases.`,
         },
-        { role: 'user', content: question }
+        { role: 'user', content: question },
       ],
       max_tokens: 150,
       temperature: 0.7,
@@ -96,11 +96,11 @@ async function generateExerciseWithAI(topic) {
 
 ### Modelos recomendados
 
-| Modelo | Precio | Calidad | Latencia |
-|--------|--------|---------|----------|
-| GPT-4o-mini | $0.15/1M tokens | Alta | ~1s |
-| Claude Haiku | $0.25/1M tokens | Alta | ~1s |
-| Mistral 7B (local) | $0 | Media | ~3s |
+| Modelo             | Precio          | Calidad | Latencia |
+| ------------------ | --------------- | ------- | -------- |
+| GPT-4o-mini        | $0.15/1M tokens | Alta    | ~1s      |
+| Claude Haiku       | $0.25/1M tokens | Alta    | ~1s      |
+| Mistral 7B (local) | $0              | Media   | ~3s      |
 
 ---
 
@@ -109,6 +109,7 @@ async function generateExerciseWithAI(topic) {
 ### Enfoque actual (sin IA externa)
 
 Análisis de patrones locales:
+
 - **Error rate** > 70% + 3 fallos seguidos → Frustración
 - **Tiempo** < 3s + 100% aciertos → Aburrimiento
 - **Error rate** < 20% + tiempo razonable → Dominio
@@ -120,13 +121,17 @@ Análisis de patrones locales:
 async function analyzeEmotion(text) {
   const response = await fetch('https://api.openai.com/v1/chat/completions', {
     method: 'POST',
-    headers: { 'Authorization': `Bearer ${KEY}` },
+    headers: { Authorization: `Bearer ${KEY}` },
     body: JSON.stringify({
       model: 'gpt-4o-mini',
-      messages: [{
-        role: 'system',
-        content: 'Analiza el estado emocional de este niño basado en su mensaje. Responde solo: frustrated|bored|mastering|neutral|excited'
-      }, { role: 'user', content: text }],
+      messages: [
+        {
+          role: 'system',
+          content:
+            'Analiza el estado emocional de este niño basado en su mensaje. Responde solo: frustrated|bored|mastering|neutral|excited',
+        },
+        { role: 'user', content: text },
+      ],
       max_tokens: 10,
     }),
   });
@@ -157,14 +162,14 @@ async function generateAIReport(stats) {
 
 ## 5. Roadmap de implementación IA
 
-| Fase | Tarea | Coste | Tiempo |
-|------|-------|-------|--------|
-| 1 | Obtener API key OpenAI | $5 crédito | 10 min |
-| 2 | Conectar tutor a GPT-4o-mini | ~$0.50/mes | 4 horas |
-| 3 | Integrar Whisper para STT | ~$1/mes | 4 horas |
-| 4 | Generador de ejercicios con IA | ~$0.50/mes | 6 horas |
-| 5 | Reportes semanales con IA | ~$0.50/mes | 4 horas |
-| 6 | Optimizar prompts y cache | - | 4 horas |
+| Fase | Tarea                          | Coste      | Tiempo  |
+| ---- | ------------------------------ | ---------- | ------- |
+| 1    | Obtener API key OpenAI         | $5 crédito | 10 min  |
+| 2    | Conectar tutor a GPT-4o-mini   | ~$0.50/mes | 4 horas |
+| 3    | Integrar Whisper para STT      | ~$1/mes    | 4 horas |
+| 4    | Generador de ejercicios con IA | ~$0.50/mes | 6 horas |
+| 5    | Reportes semanales con IA      | ~$0.50/mes | 4 horas |
+| 6    | Optimizar prompts y cache      | -          | 4 horas |
 
 **Total: ~18-20 horas de desarrollo + ~$3/mes en APIs**
 
@@ -180,5 +185,5 @@ async function generateAIReport(stats) {
 
 ---
 
-*Documento creado por Manuel Casimiro Carrasco, Desarrollador Web*
-*Plataforma El Niño — 2026*
+_Documento creado por Manuel Casimiro Carrasco, Desarrollador Web_
+_Plataforma El Niño — 2026_

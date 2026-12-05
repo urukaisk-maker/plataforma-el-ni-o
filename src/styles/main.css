@@ -1215,7 +1215,9 @@ p {
 }
 
 .floating-buttons {
-  transition: opacity 0.5s ease, transform 0.5s ease;
+  transition:
+    opacity 0.5s ease,
+    transform 0.5s ease;
 }
 
 .floating-buttons--hidden {
@@ -1291,7 +1293,9 @@ p {
   align-items: center;
   gap: 8px;
   padding: 4px 0;
-  transition: color 0.2s ease, transform 0.15s ease;
+  transition:
+    color 0.2s ease,
+    transform 0.15s ease;
 }
 
 .site-footer__grid a:hover {
@@ -5887,8 +5891,12 @@ body.kid-mode .main-nav a {
   animation: blink 1.4s infinite;
 }
 
-.tutor-typing span:nth-child(2) { animation-delay: 0.2s; }
-.tutor-typing span:nth-child(3) { animation-delay: 0.4s; }
+.tutor-typing span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.tutor-typing span:nth-child(3) {
+  animation-delay: 0.4s;
+}
 
 .tutor-modal__input-area {
   display: flex;
@@ -5999,8 +6007,13 @@ body.kid-mode .main-nav a {
 }
 
 @keyframes blink {
-  0%, 100% { opacity: 0.2; }
-  50% { opacity: 1; }
+  0%,
+  100% {
+    opacity: 0.2;
+  }
+  50% {
+    opacity: 1;
+  }
 }
 
 /* ==================== CUENTOS INTERACTIVOS ==================== */
@@ -6017,7 +6030,9 @@ body.kid-mode .main-nav a {
   border-radius: 20px;
   overflow: hidden;
   cursor: pointer;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 .story-card:hover {
@@ -6181,12 +6196,27 @@ body.kid-mode .main-nav a {
   margin-top: 24px;
 }
 
-.story-ending--good { background: rgba(124, 255, 107, 0.1); border: 1px solid rgba(124, 255, 107, 0.3); }
-.story-ending--bad { background: rgba(255, 107, 107, 0.1); border: 1px solid rgba(255, 107, 107, 0.3); }
-.story-ending--neutral { background: rgba(255, 228, 92, 0.1); border: 1px solid rgba(255, 228, 92, 0.3); }
+.story-ending--good {
+  background: rgba(124, 255, 107, 0.1);
+  border: 1px solid rgba(124, 255, 107, 0.3);
+}
+.story-ending--bad {
+  background: rgba(255, 107, 107, 0.1);
+  border: 1px solid rgba(255, 107, 107, 0.3);
+}
+.story-ending--neutral {
+  background: rgba(255, 228, 92, 0.1);
+  border: 1px solid rgba(255, 228, 92, 0.3);
+}
 
-.story-ending__emoji { font-size: 3rem; }
-.story-ending__xp { color: var(--primary); font-weight: 700; font-size: 1.2rem; }
+.story-ending__emoji {
+  font-size: 3rem;
+}
+.story-ending__xp {
+  color: var(--primary);
+  font-weight: 700;
+  font-size: 1.2rem;
+}
 
 /* ==================== CONCURSOS ==================== */
 
@@ -6199,7 +6229,9 @@ body.kid-mode .main-nav a {
   transition: transform 0.2s ease;
 }
 
-.contest-card:hover { transform: translateY(-2px); }
+.contest-card:hover {
+  transform: translateY(-2px);
+}
 
 .contest-card__header {
   display: flex;
@@ -6218,7 +6250,10 @@ body.kid-mode .main-nav a {
   letter-spacing: 0.5px;
 }
 
-.contest-card__difficulty { background: rgba(255, 0, 100, 0.1); color: var(--accent); }
+.contest-card__difficulty {
+  background: rgba(255, 0, 100, 0.1);
+  color: var(--accent);
+}
 
 .contest-card__meta {
   display: flex;

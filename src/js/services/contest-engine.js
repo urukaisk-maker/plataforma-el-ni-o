@@ -45,8 +45,12 @@ function ensureContests() {
   return existing;
 }
 
-export function getContests() { return ensureContests(); }
-export function getContest(id) { return getContests().find(c => c.id === id); }
+export function getContests() {
+  return ensureContests();
+}
+export function getContest(id) {
+  return getContests().find(c => c.id === id);
+}
 
 export function getActiveContests() {
   const now = new Date().toISOString();
@@ -70,8 +74,11 @@ export function startContest(contestId) {
   const existing = getParticipation(contestId);
   if (existing?.completed) return existing;
   const participation = {
-    contestId, startedAt: Date.now(), answers: [],
-    currentQuestion: 0, completed: false,
+    contestId,
+    startedAt: Date.now(),
+    answers: [],
+    currentQuestion: 0,
+    completed: false,
   };
   saveParticipation(contestId, participation);
   return participation;
@@ -86,7 +93,9 @@ export function answerQuestion(contestId, answerIndex) {
   const correct = question.correct === answerIndex;
   participation.answers.push({
     questionIndex: participation.currentQuestion,
-    selected: answerIndex, correct, timestamp: Date.now(),
+    selected: answerIndex,
+    correct,
+    timestamp: Date.now(),
   });
   participation.currentQuestion++;
 
@@ -98,7 +107,12 @@ export function answerQuestion(contestId, answerIndex) {
     if (participation.score >= contest.minScore) {
       addXP(contest.xpReward);
       if (contest.badgeReward) awardBadge(contest.badgeReward);
-      logActivity('contest', `Concurso completado: ${contest.title}`, `Puntuacion: ${participation.score}/${contest.questions.length}`, contest.xpReward);
+      logActivity(
+        'contest',
+        `Concurso completado: ${contest.title}`,
+        `Puntuacion: ${participation.score}/${contest.questions.length}`,
+        contest.xpReward
+      );
     }
 
     updateRanking(contestId, participation.score);

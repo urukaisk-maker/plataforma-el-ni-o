@@ -3,8 +3,12 @@
  */
 
 import {
-  getStories, getStory, getStoryProgress,
-  makeChoice, answerQuiz, resetStory,
+  getStories,
+  getStory,
+  getStoryProgress,
+  makeChoice,
+  answerQuiz,
+  resetStory,
 } from '../services/story-engine.js';
 import { playClickSound } from '../utils/audio-feedback.js';
 
@@ -12,10 +16,11 @@ export function renderStoryLibrary(container) {
   const stories = getStories();
   if (!container) return;
 
-  container.innerHTML = stories.map(s => {
-    const progress = getStoryProgress(s.id);
-    const completed = progress.completed;
-    return `
+  container.innerHTML = stories
+    .map(s => {
+      const progress = getStoryProgress(s.id);
+      const completed = progress.completed;
+      return `
       <div class="story-card" data-story-id="${s.id}">
         <div class="story-card__cover">${s.cover}</div>
         <div class="story-card__info">
@@ -25,7 +30,8 @@ export function renderStoryLibrary(container) {
         </div>
       </div>
     `;
-  }).join('');
+    })
+    .join('');
 
   container.querySelectorAll('.story-card').forEach(card => {
     card.addEventListener('click', () => {
@@ -68,9 +74,13 @@ function renderStoryPage(storyId, pageId, container, modal) {
       <div class="story-quiz">
         <p class="story-quiz__question">${escapeHtml(page.quiz.question)}</p>
         <div class="story-quiz__options">
-          ${page.quiz.options.map((opt, i) => `
+          ${page.quiz.options
+            .map(
+              (opt, i) => `
             <button class="story-quiz__option" data-index="${i}">${escapeHtml(opt)}</button>
-          `).join('')}
+          `
+            )
+            .join('')}
         </div>
         <div class="story-quiz__feedback" id="quizFeedback"></div>
       </div>
@@ -119,7 +129,7 @@ function renderStoryPage(storyId, pageId, container, modal) {
       const result = answerQuiz(storyId, page.id, idx);
       const feedback = container.querySelector('#quizFeedback');
 
-      container.querySelectorAll('.story-quiz__option').forEach(b => b.disabled = true);
+      container.querySelectorAll('.story-quiz__option').forEach(b => (b.disabled = true));
       btn.classList.add(result.correct ? 'correct' : 'incorrect');
 
       feedback.innerHTML = result.correct

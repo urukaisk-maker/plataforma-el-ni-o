@@ -2,20 +2,12 @@
  * Tests para validation.js
  */
 
-import {
-  escapeHtml,
-  sanitizeText,
-  sanitizeTags,
-  isValidImageUrl,
-  isNonEmptyString,
-} from '../validation.js';
+import { escapeHtml, sanitizeText, sanitizeTags, isValidImageUrl, isNonEmptyString } from '../validation.js';
 
 describe('validation', () => {
   describe('escapeHtml', () => {
     test('escapa caracteres especiales', () => {
-      expect(escapeHtml('<script>alert("xss")</script>')).toBe(
-        '&lt;script&gt;alert(&quot;xss&quot;)&lt;/script&gt;'
-      );
+      expect(escapeHtml('<script>alert("xss")</script>')).toBe('&lt;script&gt;alert(&quot;xss&quot;)&lt;/script&gt;');
     });
 
     test('devuelve string vacío para no-strings', () => {
@@ -41,10 +33,7 @@ describe('validation', () => {
 
   describe('sanitizeTags', () => {
     test('limpia y limita etiquetas', () => {
-      expect(sanitizeTags(['  FAMILIA  ', 'GAMER', ''])).toEqual([
-        'familia',
-        'gamer',
-      ]);
+      expect(sanitizeTags(['  FAMILIA  ', 'GAMER', ''])).toEqual(['familia', 'gamer']);
     });
 
     test('limita número de etiquetas', () => {

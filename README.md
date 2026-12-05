@@ -13,6 +13,28 @@ Plataforma web progresiva (PWA) gamer educativa construida en vanilla JavaScript
 - **Tests**: Jest + jsdom
 - **CI/CD**: ESLint, Prettier, Husky, GitHub Actions (Netlify deploy)
 
+## Puesta en marcha
+
+```bash
+# 1. Clonar el repositorio
+git clone https://github.com/urukaisk-maker/plataforma-el-ni-o.git
+cd plataforma-el-ni-o
+
+# 2. Instalar dependencias
+npm install
+
+# 3. Generar la configuración de entorno (src/js/config/env.js)
+npm run env
+
+# 4. Levantar el servidor local
+npm start
+```
+
+Abre **http://localhost:3000** en el navegador.
+
+Opcional (para login con magic links y YouTube), crea un `.env.local` a partir de
+`.env.example` con tus claves de Supabase y YouTube y vuelve a ejecutar `npm run env`.
+
 ## Estructura del proyecto
 
 ```
@@ -66,20 +88,20 @@ landing.html                — Landing page comercial
 
 ## Fases implementadas
 
-| Fase | Tema | Estado |
-|------|------|--------|
-| 0 | Infraestructura (ESLint, Prettier, Husky, tests) | ✅ |
-| 1 | Refactorización, seguridad XSS, tests | ✅ |
-| 2 | TTS, offline mode, kid mode, descarga de datos | ✅ |
-| 3 | Backup completo, lightbox fotos, timeline actividad | ✅ |
-| 4 | Documentación backend, analytics, data portability | ✅ |
-| 5 | PWA, sincronización offline, documentación API | ✅ |
-| 6 | Referidos, onboarding gamificado, push notifications | ✅ |
-| 7 | Tutor IA, ejercicios auto-generados, emociones, informes semanales | ✅ |
-| 8 | Cuentos interactivos, concursos, marketplace docs | ✅ |
-| 9 | Internacionalización (8 idiomas), TTS nativo, curriculum por país | ✅ |
-| 10 | *(no solicitada)* | — |
-| 11 | Seguridad extrema, COPPA/GDPR-K, panel privacidad, cifrado E2E | ✅ |
+| Fase | Tema                                                               | Estado |
+| ---- | ------------------------------------------------------------------ | ------ |
+| 0    | Infraestructura (ESLint, Prettier, Husky, tests)                   | ✅     |
+| 1    | Refactorización, seguridad XSS, tests                              | ✅     |
+| 2    | TTS, offline mode, kid mode, descarga de datos                     | ✅     |
+| 3    | Backup completo, lightbox fotos, timeline actividad                | ✅     |
+| 4    | Documentación backend, analytics, data portability                 | ✅     |
+| 5    | PWA, sincronización offline, documentación API                     | ✅     |
+| 6    | Referidos, onboarding gamificado, push notifications               | ✅     |
+| 7    | Tutor IA, ejercicios auto-generados, emociones, informes semanales | ✅     |
+| 8    | Cuentos interactivos, concursos, marketplace docs                  | ✅     |
+| 9    | Internacionalización (8 idiomas), TTS nativo, curriculum por país  | ✅     |
+| 10   | _(no solicitada)_                                                  | —      |
+| 11   | Seguridad extrema, COPPA/GDPR-K, panel privacidad, cifrado E2E     | ✅     |
 
 ## Internacionalización
 
@@ -110,13 +132,13 @@ YOUTUBE_PLAYLIST_ID=your_playlist_id_here
 
 ```bash
 # Ejecutar todos los tests
-$env:NODE_OPTIONS='--experimental-vm-modules'; node node_modules/jest/bin/jest.js
+npm test
 
 # Con cobertura
-$env:NODE_OPTIONS='--experimental-vm-modules'; node node_modules/jest/bin/jest.js --coverage
+npm run test:coverage
 ```
 
-**Estado actual**: 6 suites, 48 tests, 0 fallos.
+**Estado actual**: 7 suites, 123 tests, 0 fallos (incluye test de regresión de estructura HTML).
 
 ## Documentación técnica
 

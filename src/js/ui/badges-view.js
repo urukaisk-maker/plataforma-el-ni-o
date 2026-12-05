@@ -157,8 +157,9 @@ export function renderBadgesByCategory(container, category) {
   const categoryBadges = BADGES.filter(badge => {
     if (category === 'missions') return badge.id.includes('mission');
     if (category === 'daily') return badge.id.includes('daily') || badge.id.includes('streak');
-    if (category === 'content')
-      {return badge.id.includes('memory') || badge.id.includes('youtube') || badge.id.includes('music');}
+    if (category === 'content') {
+      return badge.id.includes('memory') || badge.id.includes('youtube') || badge.id.includes('music');
+    }
     if (category === 'level') return badge.id.includes('level');
     return true;
   });

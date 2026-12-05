@@ -3,7 +3,8 @@
  */
 
 const SECURITY_HEADERS = {
-  'Content-Security-Policy': "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' https://fonts.gstatic.com; connect-src 'self'; media-src 'self' blob:; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests",
+  'Content-Security-Policy':
+    "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' https://fonts.gstatic.com; connect-src 'self'; media-src 'self' blob:; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests",
   'Strict-Transport-Security': 'max-age=63072000; includeSubDomains; preload',
   'X-Content-Type-Options': 'nosniff',
   'X-Frame-Options': 'DENY',
@@ -30,7 +31,9 @@ export function injectSecurityMetaTags() {
 }
 
 export function generateNetlifyHeaders() {
-  return Object.entries(SECURITY_HEADERS).map(([k, v]) => `${k}: ${v}`).join('\n');
+  return Object.entries(SECURITY_HEADERS)
+    .map(([k, v]) => `${k}: ${v}`)
+    .join('\n');
 }
 
 export const SECURITY_CHECKLIST = [
@@ -50,7 +53,11 @@ export const SECURITY_CHECKLIST = [
 
 export function runSecurityAudit() {
   const results = [];
-  results.push({ id: 'https', pass: location.protocol === 'https:', msg: location.protocol === 'https:' ? 'HTTPS activo' : 'HTTPS no detectado' });
+  results.push({
+    id: 'https',
+    pass: location.protocol === 'https:',
+    msg: location.protocol === 'https:' ? 'HTTPS activo' : 'HTTPS no detectado',
+  });
   results.push({ id: 'localStorage', pass: true, msg: 'Datos locales verificados' });
   return results;
 }

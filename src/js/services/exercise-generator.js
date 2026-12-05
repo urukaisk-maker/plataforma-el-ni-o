@@ -31,11 +31,7 @@ const TOPICS = {
       const a = Math.floor(Math.random() * 50) + 10;
       const b = Math.floor(Math.random() * a);
       const correct = a - b;
-      const distractors = [
-        correct + 1,
-        correct - 1,
-        a + b,
-      ];
+      const distractors = [correct + 1, correct - 1, a + b];
       return {
         question: `¿Cuánto es ${a} - ${b}?`,
         correct,
@@ -50,11 +46,7 @@ const TOPICS = {
       const a = Math.floor(Math.random() * 10) + 1;
       const b = Math.floor(Math.random() * 10) + 1;
       const correct = a * b;
-      const distractors = [
-        correct + a,
-        correct - b,
-        a + b,
-      ];
+      const distractors = [correct + a, correct - b, a + b];
       return {
         question: `¿Cuánto es ${a} × ${b}?`,
         correct,

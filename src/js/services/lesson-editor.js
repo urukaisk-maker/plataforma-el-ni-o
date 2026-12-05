@@ -59,9 +59,7 @@ export function createEmptyLesson(title = 'Nueva lección') {
     title,
     description: '',
     author: 'Anónimo',
-    blocks: [
-      { id: generateShortId(), type: 'text', content: 'Escribe aquí el contenido de tu lección...' },
-    ],
+    blocks: [{ id: generateShortId(), type: 'text', content: 'Escribe aquí el contenido de tu lección...' }],
     tags: [],
     difficulty: 'easy',
     subject: 'general',
@@ -103,7 +101,7 @@ export function addBlock(lesson, type, content = '') {
   lesson.blocks.push({
     id: generateShortId(),
     type,
-    content: type === 'quiz' ? defaults.quiz : (content || defaults[type] || ''),
+    content: type === 'quiz' ? defaults.quiz : content || defaults[type] || '',
   });
   return lesson;
 }

@@ -176,7 +176,11 @@ export function getReadingStats() {
     storiesStarted: entries.length,
     storiesCompleted: entries.filter(e => e.completed).length,
     totalXpEarned: entries.reduce((a, e) => a + (e.xpEarned || 0), 0),
-    quizAccuracy: entries.reduce((a, e) => a + (e.quizAnswers?.filter(q => q.correct).length || 0), 0) /
-      Math.max(entries.reduce((a, e) => a + (e.quizAnswers?.length || 0), 0), 1),
+    quizAccuracy:
+      entries.reduce((a, e) => a + (e.quizAnswers?.filter(q => q.correct).length || 0), 0) /
+      Math.max(
+        entries.reduce((a, e) => a + (e.quizAnswers?.length || 0), 0),
+        1
+      ),
   };
 }

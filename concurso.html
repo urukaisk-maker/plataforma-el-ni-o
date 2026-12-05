@@ -1,11 +1,11 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Concurso | El NiÃ±o</title>
     <link rel="stylesheet" href="./src/styles/main.css" />
-    <link rel="icon" type="image/png" href="./favicon.png" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   </head>
   <body>
     <div id="app">
@@ -20,21 +20,27 @@
           <div class="contest-question" id="questionContainer"></div>
         </div>
 
-        <div id="resultPanel" style="display:none;">
+        <div id="resultPanel" style="display: none">
           <div class="contest-result" id="resultContent"></div>
         </div>
       </main>
     </div>
 
     <script type="importmap">
-{
-  "imports": {
-    "@supabase/supabase-js": "https://esm.sh/@supabase/supabase-js@2.116.0"
-  }
-}
-</script>
-<script type="module">
-      import { getContest, startContest, answerQuestion, getCurrentQuestion, getContestResult } from './src/js/services/contest-engine.js';
+      {
+        "imports": {
+          "@supabase/supabase-js": "https://esm.sh/@supabase/supabase-js@2.116.0"
+        }
+      }
+    </script>
+    <script type="module">
+      import {
+        getContest,
+        startContest,
+        answerQuestion,
+        getCurrentQuestion,
+        getContestResult,
+      } from './src/js/services/contest-engine.js';
       import { getRanking } from './src/js/services/contest-engine.js';
       import { playClickSound } from './src/js/utils/audio-feedback.js';
       import { playSuccessSound } from './src/js/utils/audio-feedback.js';
@@ -44,7 +50,8 @@
       const contest = getContest(contestId);
 
       if (!contest) {
-        document.body.innerHTML = '<div style="padding:40px;text-align:center;"><h1>Concurso no encontrado</h1><a href="./concursos.html">Volver a concursos</a></div>';
+        document.body.innerHTML =
+          '<div style="padding:40px;text-align:center;"><h1>Concurso no encontrado</h1><a href="./concursos.html">Volver a concursos</a></div>';
         throw new Error('Contest not found');
       }
 
@@ -84,9 +91,13 @@
         container.innerHTML = `
           <h3>${q.question}</h3>
           <div class="contest-options">
-            ${q.options.map((opt, i) => `
+            ${q.options
+              .map(
+                (opt, i) => `
               <button class="contest-option" data-index="${i}">${opt}</button>
-            `).join('')}
+            `
+              )
+              .join('')}
           </div>
         `;
 

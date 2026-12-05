@@ -14,7 +14,7 @@ function leerEnv() {
   try {
     const contenido = readFileSync(resolve(raiz, '.env.local'), 'utf-8');
     const vars = {};
-    contenido.split('\n').forEach((linea) => {
+    contenido.split('\n').forEach(linea => {
       const limpia = linea.trim();
       if (!limpia || limpia.startsWith('#')) return;
       const [clave, ...resto] = limpia.split('=');

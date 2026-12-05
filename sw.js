@@ -1,6 +1,6 @@
 // Service Worker para PWA - Modo offline y caché
-const STATIC_CACHE = 'elnino-static-v2';
-const DYNAMIC_CACHE = 'elnino-dynamic-v2';
+const STATIC_CACHE = 'elnino-static-v3';
+const DYNAMIC_CACHE = 'elnino-dynamic-v3';
 
 // Recursos estáticos para cachear
 const STATIC_ASSETS = [
@@ -29,7 +29,11 @@ const STATIC_ASSETS = [
   './personalizacion.html',
   './creador-misiones.html',
   './tarjetas.html',
+  './cuentos.html',
+  './concursos.html',
+  './concurso.html',
   './proyecto.html',
+  './panel-privacidad.html',
   './cookies.html',
   './privacidad.html',
   './terminos.html',
@@ -121,7 +125,7 @@ function fetchAndCache(request) {
         }
 
         // Si es una solicitud de página HTML, servir la página offline
-        if (request.headers.get('accept').includes('text/html')) {
+        if (request.headers.get('accept')?.includes('text/html')) {
           return caches.match('./index.html');
         }
 

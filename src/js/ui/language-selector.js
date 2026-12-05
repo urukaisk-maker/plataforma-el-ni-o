@@ -19,12 +19,16 @@ export function renderLanguageSelector(container) {
         <span class="lang-selector__arrow">▼</span>
       </button>
       <ul class="lang-selector__dropdown" id="langDropdown" role="listbox" hidden>
-        ${locales.map(l => `
+        ${locales
+          .map(
+            l => `
           <li role="option" class="lang-selector__option ${l.code === current ? 'active' : ''}" data-locale="${l.code}">
             <span class="lang-selector__flag">${l.flag}</span>
             <span>${l.label}</span>
           </li>
-        `).join('')}
+        `
+          )
+          .join('')}
       </ul>
     </div>
   `;

@@ -82,17 +82,19 @@ export function applyThemeColors(themeId) {
   const data = getCustomizationData();
   const themeIdToUse = themeId || data.theme;
 
-  import('../data/customization.js').then(({ THEMES }) => {
-    const theme = THEMES.find(t => t.id === themeIdToUse);
-    if (theme) {
-      const root = document.documentElement;
-      Object.entries(theme.colors).forEach(([key, value]) => {
-        root.style.setProperty(`--${key}`, value);
-      });
-    }
-  }).catch(() => {
-    // Fallback silencioso si el módulo no carga
-  });
+  import('../data/customization.js')
+    .then(({ THEMES }) => {
+      const theme = THEMES.find(t => t.id === themeIdToUse);
+      if (theme) {
+        const root = document.documentElement;
+        Object.entries(theme.colors).forEach(([key, value]) => {
+          root.style.setProperty(`--${key}`, value);
+        });
+      }
+    })
+    .catch(() => {
+      // Fallback silencioso si el módulo no carga
+    });
 }
 
 // ==================== MISIONES PERSONALIZADAS ====================

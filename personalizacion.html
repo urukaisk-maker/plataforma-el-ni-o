@@ -107,16 +107,24 @@
           <div class="section-heading">
             <p class="eyebrow">Copia de seguridad</p>
             <h2>Transferir progreso entre dispositivos</h2>
-            <p>Exporta todos tus datos (progreso, fotos, chat, personalización) a un archivo JSON. Luego impórtalo en otro dispositivo para continuar donde lo dejaste.</p>
+            <p>
+              Exporta todos tus datos (progreso, fotos, chat, personalización) a un archivo JSON. Luego impórtalo en
+              otro dispositivo para continuar donde lo dejaste.
+            </p>
           </div>
-          <div class="data-actions" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:16px;">
+          <div class="data-actions" style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 16px">
             <button class="button button--primary" id="backupAllBtn" type="button">?? Descargar copia completa</button>
-            <label class="button button--ghost" style="cursor:pointer;position:relative;overflow:hidden;">
+            <label class="button button--ghost" style="cursor: pointer; position: relative; overflow: hidden">
               ?? Restaurar desde archivo
-              <input type="file" id="restoreAllInput" accept=".json" style="position:absolute;inset:0;opacity:0;cursor:pointer;">
+              <input
+                type="file"
+                id="restoreAllInput"
+                accept=".json"
+                style="position: absolute; inset: 0; opacity: 0; cursor: pointer"
+              />
             </label>
           </div>
-          <p id="backupStatus" style="margin-top:12px;font-size:0.9rem;color:var(--muted);"></p>
+          <p id="backupStatus" style="margin-top: 12px; font-size: 0.9rem; color: var(--muted)"></p>
         </section>
       </main>
 
@@ -124,12 +132,24 @@
         <button
           class="floating-button floating-button--install"
           type="button"
-          id="installPWA" aria-label="Instalar app" title="Instalar app">📲</button>
+          id="installPWA"
+          aria-label="Instalar app"
+          title="Instalar app"
+        >
+          📲
+        </button>
         <button
           class="floating-button floating-button--music"
           type="button"
-          id="openMusicApp" aria-label="Abrir app de música" title="App de música">🎵</button>
-        <button class="floating-button" type="button" id="scrollToTop" aria-label="Subir arriba" title="Subir arriba">⬆️</button>
+          id="openMusicApp"
+          aria-label="Abrir app de música"
+          title="App de música"
+        >
+          🎵
+        </button>
+        <button class="floating-button" type="button" id="scrollToTop" aria-label="Subir arriba" title="Subir arriba">
+          ⬆️
+        </button>
       </div>
 
       <!-- Modal para importar -->
@@ -192,32 +212,46 @@
             <a href="./privacidad.html">🔒 Privacidad</a>
             <a href="./terminos.html">📄 Términos</a>
             <a href="./cookies.html">🍪 Cookies</a>
-            <a class="footer-download" href="https://github.com/urukaisk-maker/plataforma-el-ni-o/archive/refs/heads/main.zip" download title="Descargar el proyecto con dedicatoria para El Niño">📥 Descargar proyecto El Niño</a>
+            <a
+              class="footer-download"
+              href="https://github.com/urukaisk-maker/plataforma-el-ni-o/archive/refs/heads/main.zip"
+              download
+              title="Descargar el proyecto con dedicatoria para El Niño"
+              >📥 Descargar proyecto El Niño</a
+            >
           </div>
           <div>
             <h3>☕ Apoya el proyecto</h3>
-            <a href="https://www.buymeacoffee.com/urukais" target="_blank" rel="noopener noreferrer">🍵 Buy Me a Coffee</a>
+            <a href="https://www.buymeacoffee.com/urukais" target="_blank" rel="noopener noreferrer"
+              >🍵 Buy Me a Coffee</a
+            >
             <a href="https://ko-fi.com/urukais" target="_blank" rel="noopener noreferrer">❤️ Ko-fi</a>
             <a href="./docs/ARQUITECTURA_BACKEND.md">🏛️ Arquitectura futura</a>
-            <a href="https://github.com/urukaisk-maker/plataforma-el-ni-o" target="_blank" rel="noopener noreferrer">💻 GitHub</a>
+            <a href="https://github.com/urukaisk-maker/plataforma-el-ni-o" target="_blank" rel="noopener noreferrer"
+              >💻 GitHub</a
+            >
           </div>
         </div>
 
         <div class="site-footer__bottom">
           <span class="site-footer__copyright"> 2026 El Niño. Todos los derechos reservados.</span>
-          <span><a href="https://silly-boba-dc057e.netlify.app/" target="_blank" rel="noopener noreferrer">Desarrollado por Urukais Klick</a></span>
+          <span
+            ><a href="https://silly-boba-dc057e.netlify.app/" target="_blank" rel="noopener noreferrer"
+              >Desarrollado por Urukais Klick</a
+            ></span
+          >
         </div>
       </footer>
     </div>
 
     <script type="importmap">
-{
-  "imports": {
-    "@supabase/supabase-js": "https://esm.sh/@supabase/supabase-js@2.116.0"
-  }
-}
-</script>
-<script type="module" src="./src/js/app.js"></script>
+      {
+        "imports": {
+          "@supabase/supabase-js": "https://esm.sh/@supabase/supabase-js@2.116.0"
+        }
+      }
+    </script>
+    <script type="module" src="./src/js/app.js"></script>
     <script type="module">
       import { renderAvatarEditor, renderThemeSelector } from './src/js/ui/customization-view.js';
       import {

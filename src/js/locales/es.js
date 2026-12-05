@@ -70,7 +70,8 @@ export default {
     send: 'Enviar',
     voice: 'Hablar',
     online: 'En linea',
-    welcome: 'Hola! Soy {{name}}, tu tutor personal. Puedo ayudarte con matematicas, historia, ciencia o simplemente darte animos.',
+    welcome:
+      'Hola! Soy {{name}}, tu tutor personal. Puedo ayudarte con matematicas, historia, ciencia o simplemente darte animos.',
     typing: 'Escribiendo...',
   },
   stories: {

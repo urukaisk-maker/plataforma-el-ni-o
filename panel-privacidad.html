@@ -1,31 +1,31 @@
-﻿﻿<!DOCTYPE html>
+﻿﻿<!doctype html>
 <html lang="es">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Panel de Privacidad | El Nino</title>
-  <link rel="stylesheet" href="./src/styles/main.css" />
-  <link rel="icon" type="image/png" href="./favicon-32x32.png" />
-</head>
-<body>
-  <div class="app-shell">
-    <header class="site-header">
-      <a class="brand" href="./index.html">
-        <span class="brand__icon">EN</span>
-        <span class="brand__text">El Nino</span>
-      </a>
-      <nav class="main-nav">
-        <a href="./index.html">Inicio</a>
-        <a href="./perfil.html">Perfil</a>
-        <a href="./panel-privacidad.html" class="active">🔒 Privacidad</a>
-      </nav>
-    </header>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Panel de Privacidad | El Nino</title>
+    <link rel="stylesheet" href="./src/styles/main.css" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="site-header">
+        <a class="brand" href="./index.html">
+          <span class="brand__icon">EN</span>
+          <span class="brand__text">El Nino</span>
+        </a>
+        <nav class="main-nav">
+          <a href="./index.html">Inicio</a>
+          <a href="./perfil.html">Perfil</a>
+          <a href="./panel-privacidad.html" class="active">🔒 Privacidad</a>
+        </nav>
+      </header>
 
-    <main>
-      <div class="container" id="privacyContainer"></div>
-    </main>
+      <main>
+        <div class="container" id="privacyContainer"></div>
+      </main>
 
-    <footer class="site-footer">
+      <footer class="site-footer">
         <div class="site-footer__brand">
           <a class="brand" href="./index.html" aria-label="Ir al inicio">
             <span class="brand__icon">EN</span>
@@ -57,34 +57,48 @@
             <a href="./privacidad.html">🔒 Privacidad</a>
             <a href="./terminos.html">📄 Términos</a>
             <a href="./cookies.html">🍪 Cookies</a>
-            <a class="footer-download" href="https://github.com/urukaisk-maker/plataforma-el-ni-o/archive/refs/heads/main.zip" download title="Descargar el proyecto con dedicatoria para El Niño">📥 Descargar proyecto El Niño</a>
+            <a
+              class="footer-download"
+              href="https://github.com/urukaisk-maker/plataforma-el-ni-o/archive/refs/heads/main.zip"
+              download
+              title="Descargar el proyecto con dedicatoria para El Niño"
+              >📥 Descargar proyecto El Niño</a
+            >
           </div>
           <div>
             <h3>☕ Apoya el proyecto</h3>
-            <a href="https://www.buymeacoffee.com/urukais" target="_blank" rel="noopener noreferrer">🍵 Buy Me a Coffee</a>
+            <a href="https://www.buymeacoffee.com/urukais" target="_blank" rel="noopener noreferrer"
+              >🍵 Buy Me a Coffee</a
+            >
             <a href="https://ko-fi.com/urukais" target="_blank" rel="noopener noreferrer">❤️ Ko-fi</a>
             <a href="./docs/ARQUITECTURA_BACKEND.md">🏛️ Arquitectura futura</a>
-            <a href="https://github.com/urukaisk-maker/plataforma-el-ni-o" target="_blank" rel="noopener noreferrer">💻 GitHub</a>
+            <a href="https://github.com/urukaisk-maker/plataforma-el-ni-o" target="_blank" rel="noopener noreferrer"
+              >💻 GitHub</a
+            >
           </div>
         </div>
 
         <div class="site-footer__bottom">
           <span class="site-footer__copyright"> 2026 El Niño. Todos los derechos reservados.</span>
-          <span><a href="https://silly-boba-dc057e.netlify.app/" target="_blank" rel="noopener noreferrer">Desarrollado por Urukais Klick</a></span>
+          <span
+            ><a href="https://silly-boba-dc057e.netlify.app/" target="_blank" rel="noopener noreferrer"
+              >Desarrollado por Urukais Klick</a
+            ></span
+          >
         </div>
       </footer>
-  </div>
+    </div>
 
-  <script type="importmap">
-{
-  "imports": {
-    "@supabase/supabase-js": "https://esm.sh/@supabase/supabase-js@2.116.0"
-  }
-}
-</script>
-<script type="module">
-    import { renderPrivacyPanel } from './src/js/ui/privacy-panel.js';
-    renderPrivacyPanel(document.getElementById('privacyContainer'));
-  </script>
-</body>
+    <script type="importmap">
+      {
+        "imports": {
+          "@supabase/supabase-js": "https://esm.sh/@supabase/supabase-js@2.116.0"
+        }
+      }
+    </script>
+    <script type="module">
+      import { renderPrivacyPanel } from './src/js/ui/privacy-panel.js';
+      renderPrivacyPanel(document.getElementById('privacyContainer'));
+    </script>
+  </body>
 </html>
