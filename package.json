@@ -4,12 +4,14 @@
   "description": "Plataforma web progresiva (PWA) gamer para El Niño. Misiones, galería, chat, recuerdos y gamificación.",
   "type": "module",
   "scripts": {
+    "start": "serve . -l 3000",
     "lint": "eslint src/ sw.js",
     "lint:fix": "eslint src/ sw.js --fix",
     "format": "prettier --write '**/*.{js,html,css,json,md}'",
     "format:check": "prettier --check '**/*.{js,html,css,json,md}'",
     "env": "node scripts/generate-env.js",
-    "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js"
+    "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js",
+    "test:coverage": "node --experimental-vm-modules node_modules/jest/bin/jest.js --coverage"
   },
   "keywords": [
     "pwa",
@@ -30,7 +32,8 @@
     "jest": "^29.0.0",
     "jest-environment-jsdom": "^30.4.1",
     "lint-staged": "^15.0.0",
-    "prettier": "^3.0.0"
+    "prettier": "^3.0.0",
+    "serve": "^14.2.8"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.116.0"

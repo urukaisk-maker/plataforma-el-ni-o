@@ -2,12 +2,7 @@
  * UI del Tutor IA — Modal de chat con personaje.
  */
 
-import {
-  askTutor,
-  speakTutorResponse,
-  getTutorHistory,
-  getPersonalities,
-} from '../services/tutor-ai-service.js';
+import { askTutor, speakTutorResponse, getTutorHistory, getPersonalities } from '../services/tutor-ai-service.js';
 import { playClickSound } from '../utils/audio-feedback.js';
 import { t, getCurrentLocale } from '../utils/i18n.js';
 
@@ -38,11 +33,15 @@ export function renderTutorModal(container) {
         <button class="tutor-modal__voice" id="tutorVoiceBtn" aria-label="${t('tutor.voice')}">🎤</button>
       </div>
       <div class="tutor-modal__personalities">
-        ${Object.entries(personalities).map(([id, p]) => `
+        ${Object.entries(personalities)
+          .map(
+            ([id, p]) => `
           <button class="tutor-modal__personality-btn ${id === currentPersonality ? 'active' : ''}" data-personality="${id}" title="${p.name}">
             ${p.emoji}
           </button>
-        `).join('')}
+        `
+          )
+          .join('')}
       </div>
     </div>
   `;
@@ -132,12 +131,15 @@ function bindTutorEvents(container) {
 
     // Mostrar indicador de "escribiendo..."
     const typingId = 'typing-indicator';
-    chatArea.insertAdjacentHTML('beforeend', `
+    chatArea.insertAdjacentHTML(
+      'beforeend',
+      `
       <div class="tutor-message tutor-message--assistant" id="${typingId}">
         <div class="tutor-message__avatar">${getPersonalities()[currentPersonality]?.emoji}</div>
         <div class="tutor-message__bubble"><p class="tutor-typing">${t('tutor.typing')}<span>.</span><span>.</span><span>.</span></p></div>
       </div>
-    `);
+    `
+    );
     chatArea.scrollTop = chatArea.scrollHeight;
 
     // Obtener respuesta

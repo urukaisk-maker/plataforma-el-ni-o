@@ -55,7 +55,7 @@ async function probar() {
   process.exit(0);
 }
 
-probar().catch((e) => {
+probar().catch(e => {
   console.error('Error:', e.message);
   process.exit(1);
 });

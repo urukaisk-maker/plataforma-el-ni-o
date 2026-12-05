@@ -15,6 +15,7 @@ Permitir que colegios e instituciones inicien sesión en El Niño usando sus cre
 ### 2.1 Google OAuth 2.0 (Google Classroom)
 
 **Flujo**
+
 ```
 Usuario clickea "Entrar con Google"
     ↓
@@ -30,6 +31,7 @@ Devuelve sesión propia (JWT de El Niño)
 ```
 
 **Scopes requeridos**
+
 - `openid` (perfil básico)
 - `profile` (nombre, foto)
 - `email`
@@ -37,6 +39,7 @@ Devuelve sesión propia (JWT de El Niño)
 - `https://www.googleapis.com/auth/classroom.rosters.readonly` (listar alumnos)
 
 **Implementación**
+
 ```javascript
 // Cliente (React / Vanilla)
 import { GoogleOAuthProvider, GoogleLogin } from '@react-oauth/google';
@@ -47,19 +50,19 @@ import { createClient } from '@supabase/supabase-js';
 export async function handleGoogleCallback(req) {
   const { credential } = req.body;
   const payload = await verifyGoogleToken(credential);
-  
+
   // Buscar o crear usuario
   const { data: user } = await supabase
     .from('players')
-    .upsert({ 
+    .upsert({
       email: payload.email,
       name: payload.name,
       avatar_url: payload.picture,
-      auth_provider: 'google'
+      auth_provider: 'google',
     })
     .select()
     .single();
-    
+
   return { token: generateJWT(user) };
 }
 ```
@@ -69,6 +72,7 @@ export async function handleGoogleCallback(req) {
 ### 2.2 Clever Instant Login
 
 **Flujo**
+
 ```
 Colegio configura El Niño en Clever Portal
     ↓
@@ -84,6 +88,7 @@ Devuelve sesión + contexto de clase
 ```
 
 **Endpoints Clever**
+
 ```
 GET https://api.clever.com/v3.0/me        → Datos del usuario actual
 GET https://api.clever.com/v3.0/users      → Listar usuarios del distrito
@@ -91,21 +96,22 @@ GET https://api.clever.com/v3.0/classes    → Secciones/cursos
 ```
 
 **Implementación**
+
 ```javascript
 // Supabase Edge Function
 export async function handleCleverLogin(req) {
   const { token } = req.body;
-  
+
   // Validar token con Clever
   const cleverRes = await fetch('https://api.clever.com/v3.0/me', {
-    headers: { Authorization: `Bearer ${token}` }
+    headers: { Authorization: `Bearer ${token}` },
   });
-  
+
   const userData = await cleverRes.json();
-  
+
   // Mapear roles
   const role = userData.type; // 'student' | 'teacher' | 'district_admin'
-  
+
   // Crear sesión
   return { token: generateJWT({ ...userData, role }) };
 }
@@ -136,12 +142,12 @@ Similar a Google OAuth pero con Microsoft Graph API. Útil para colegios que usa
 
 ### Roles de usuario
 
-| Rol | Permisos |
-|-----|----------|
-| `student` | Jugar, completar misiones, ver perfil |
+| Rol       | Permisos                                                     |
+| --------- | ------------------------------------------------------------ |
+| `student` | Jugar, completar misiones, ver perfil                        |
 | `teacher` | Crear misiones, ver progreso de clase, gestionar leaderboard |
-| `parent` | Ver perfil de hijo, recibir resumen semanal |
-| `admin` | Configurar colegio, importar CSV, gestionar licencias |
+| `parent`  | Ver perfil de hijo, recibir resumen semanal                  |
+| `admin`   | Configurar colegio, importar CSV, gestionar licencias        |
 
 ---
 
@@ -153,20 +159,17 @@ Similar a Google OAuth pero con Microsoft Graph API. Útil para colegios que usa
 // Supabase Edge Function (programada cada 24h)
 export async function syncGoogleClassroom(req) {
   const { teacherId, accessToken } = req.body;
-  
+
   // Obtener cursos del profesor
-  const courses = await fetchGoogleAPI(
-    'https://classroom.googleapis.com/v1/courses',
-    accessToken
-  );
-  
+  const courses = await fetchGoogleAPI('https://classroom.googleapis.com/v1/courses', accessToken);
+
   for (const course of courses) {
     // Obtener alumnos del curso
     const students = await fetchGoogleAPI(
       `https://classroom.googleapis.com/v1/courses/${course.id}/students`,
       accessToken
     );
-    
+
     // Insertar en PostgreSQL
     await supabase.from('class_students').upsert(
       students.map(s => ({
@@ -174,7 +177,7 @@ export async function syncGoogleClassroom(req) {
         course_name: course.name,
         student_email: s.profile.emailAddress,
         student_name: s.profile.name.fullName,
-        synced_at: new Date().toISOString()
+        synced_at: new Date().toISOString(),
       }))
     );
   }
@@ -232,19 +235,19 @@ export function initSSO() {
 
 ## 7. Roadmap de implementación SSO
 
-| Fase | Tarea | Tiempo estimado |
-|------|-------|-----------------|
-| 1 | Setup Google OAuth en Supabase Auth | 4 horas |
-| 2 | Login básico con Google | 4 horas |
-| 3 | Mapeo de roles (student/teacher) | 4 horas |
-| 4 | Importación de Classroom | 1 día |
-| 5 | Panel de profesor | 2 días |
-| 6 | Clever Instant Login | 1 día |
-| 7 | Consentimiento parental | 1 día |
+| Fase | Tarea                               | Tiempo estimado |
+| ---- | ----------------------------------- | --------------- |
+| 1    | Setup Google OAuth en Supabase Auth | 4 horas         |
+| 2    | Login básico con Google             | 4 horas         |
+| 3    | Mapeo de roles (student/teacher)    | 4 horas         |
+| 4    | Importación de Classroom            | 1 día           |
+| 5    | Panel de profesor                   | 2 días          |
+| 6    | Clever Instant Login                | 1 día           |
+| 7    | Consentimiento parental             | 1 día           |
 
 **Total: ~6-7 días de desarrollo backend**
 
 ---
 
-*Documento creado por Manuel Casimiro Carrasco, Desarrollador Web*
-*Plataforma El Niño — 2026*
+_Documento creado por Manuel Casimiro Carrasco, Desarrollador Web_
+_Plataforma El Niño — 2026_

@@ -132,7 +132,8 @@ export function showSyncStatus(status, message = '') {
   if (!indicator) {
     indicator = document.createElement('div');
     indicator.id = 'syncIndicator';
-    indicator.style.cssText = 'position:fixed;bottom:80px;right:16px;z-index:9998;padding:8px 14px;border-radius:12px;font-size:0.8rem;font-weight:600;transition:all 0.3s ease;opacity:0;transform:translateY(10px);';
+    indicator.style.cssText =
+      'position:fixed;bottom:80px;right:16px;z-index:9998;padding:8px 14px;border-radius:12px;font-size:0.8rem;font-weight:600;transition:all 0.3s ease;opacity:0;transform:translateY(10px);';
     document.body.appendChild(indicator);
   }
 
@@ -143,7 +144,8 @@ export function showSyncStatus(status, message = '') {
   };
 
   indicator.style.cssText += styles[status] || styles.syncing;
-  indicator.textContent = message || { syncing: '📡 Sincronizando...', synced: '✅ Sincronizado', error: '❌ Error de sync' }[status];
+  indicator.textContent =
+    message || { syncing: '📡 Sincronizando...', synced: '✅ Sincronizado', error: '❌ Error de sync' }[status];
   indicator.style.opacity = '1';
   indicator.style.transform = 'translateY(0)';
 

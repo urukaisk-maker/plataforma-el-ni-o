@@ -31,7 +31,7 @@ export function generateWeeklyReport() {
   let weakTopic = null;
 
   if (topics.length > 0) {
-    topics.sort((a, b) => (b[1].correct / Math.max(b[1].total, 1)) - (a[1].correct / Math.max(a[1].total, 1)));
+    topics.sort((a, b) => b[1].correct / Math.max(b[1].total, 1) - a[1].correct / Math.max(a[1].total, 1));
     strongTopic = topics[0];
     weakTopic = topics[topics.length - 1];
   }

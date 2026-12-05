@@ -3,7 +3,7 @@
 // Cumplimiento COPPA / GDPR-K
 // ==========================================
 
-import { supabase, supabaseConfigurado, obtenerUsuarioActual } from '../utils/supabase-client.js';
+import { supabase, supabaseConfigurado } from '../utils/supabase-client.js';
 import { getItem, setItem } from '../utils/storage-adapter.js';
 
 const CLAVE_CONSENT_LOCAL = 'elnino_consent_local';
@@ -25,7 +25,7 @@ export function generarToken() {
     }
   }
   return Array.from(bytes)
-    .map((b) => b.toString(16).padStart(2, '0'))
+    .map(b => b.toString(16).padStart(2, '0'))
     .join('');
 }
 
@@ -57,13 +57,11 @@ export async function solicitarConsentimiento(childProfileId, parentEmail) {
 
   // Si hay conexion, subir a Supabase
   if (supabaseConfigurado && supabase) {
-    const { error } = await supabase
-      .from('consent')
-      .insert({
-        child_profile_id: childProfileId,
-        parent_email: parentEmail,
-        consent_token: token,
-      });
+    const { error } = await supabase.from('consent').insert({
+      child_profile_id: childProfileId,
+      parent_email: parentEmail,
+      consent_token: token,
+    });
 
     if (error) {
       console.warn('[Consent] No se pudo subir a Supabase:', error.message);
@@ -84,9 +82,7 @@ export async function solicitarConsentimiento(childProfileId, parentEmail) {
 export async function verificarConsentimiento(childProfileId) {
   // Buscar en local primero
   const solicitudes = getItem(CLAVE_CONSENT_LOCAL, []);
-  const local = solicitudes.find(
-    (s) => s.child_profile_id === childProfileId && s.granted
-  );
+  const local = solicitudes.find(s => s.child_profile_id === childProfileId && s.granted);
   if (local) return { ok: true, origen: 'local' };
 
   // Si hay conexion, buscar en Supabase
@@ -115,7 +111,7 @@ export async function verificarConsentimiento(childProfileId) {
 export async function otorgarConsentimiento(token) {
   // Actualizar en local
   const solicitudes = getItem(CLAVE_CONSENT_LOCAL, []);
-  const idx = solicitudes.findIndex((s) => s.consent_token === token);
+  const idx = solicitudes.findIndex(s => s.consent_token === token);
   if (idx >= 0) {
     solicitudes[idx].granted = true;
     solicitudes[idx].granted_at = new Date().toISOString();
@@ -146,7 +142,7 @@ export async function otorgarConsentimiento(token) {
 
 export async function revocarConsentimiento(childProfileId) {
   const solicitudes = getItem(CLAVE_CONSENT_LOCAL, []);
-  const idx = solicitudes.findIndex((s) => s.child_profile_id === childProfileId);
+  const idx = solicitudes.findIndex(s => s.child_profile_id === childProfileId);
   if (idx >= 0) {
     solicitudes[idx].revoked_at = new Date().toISOString();
     solicitudes[idx].granted = false;
@@ -174,10 +170,7 @@ export async function revocarConsentimiento(childProfileId) {
 
 export async function listarConsentimientos() {
   if (!supabase) return [];
-  const { data, error } = await supabase
-    .from('consent')
-    .select('*')
-    .order('created_at', { ascending: false });
+  const { data, error } = await supabase.from('consent').select('*').order('created_at', { ascending: false });
 
   if (error) return [];
   return data || [];

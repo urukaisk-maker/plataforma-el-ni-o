@@ -50,20 +50,20 @@ La PWA actual funciona bien en móvil, pero una app nativa ofrece:
 
 ## 3. Mapeo de componentes PWA → React Native
 
-| PWA (HTML/CSS) | React Native | Librería |
-|----------------|-------------|----------|
-| `index.html` (hero) | `<HomeScreen />` | React Native |
-| `misiones.html` | `<MissionsScreen />` | React Native |
-| `galeria.html` | `<GalleryScreen />` | `expo-image-picker`, `expo-media-library` |
-| `chat.html` | `<ChatScreen />` | `@supabase/realtime` |
-| `perfil.html` | `<ProfileScreen />` | React Native |
-| `main.css` (glassmorphism) | `StyleSheet` + `react-native-linear-gradient` | `expo-linear-gradient` |
-| `localStorage` | `AsyncStorage` / `expo-sqlite` | `@react-native-async-storage` |
-| Service Worker | Background sync + SQLite | `expo-background-fetch` |
-| Video background | `<Video>` component | `expo-av` |
-| Web Speech API | `expo-speech` | `expo-speech` |
-| Web Audio API | `expo-av` (Audio) | `expo-av` |
-| Web Share API | `Share` API | React Native built-in |
+| PWA (HTML/CSS)             | React Native                                  | Librería                                  |
+| -------------------------- | --------------------------------------------- | ----------------------------------------- |
+| `index.html` (hero)        | `<HomeScreen />`                              | React Native                              |
+| `misiones.html`            | `<MissionsScreen />`                          | React Native                              |
+| `galeria.html`             | `<GalleryScreen />`                           | `expo-image-picker`, `expo-media-library` |
+| `chat.html`                | `<ChatScreen />`                              | `@supabase/realtime`                      |
+| `perfil.html`              | `<ProfileScreen />`                           | React Native                              |
+| `main.css` (glassmorphism) | `StyleSheet` + `react-native-linear-gradient` | `expo-linear-gradient`                    |
+| `localStorage`             | `AsyncStorage` / `expo-sqlite`                | `@react-native-async-storage`             |
+| Service Worker             | Background sync + SQLite                      | `expo-background-fetch`                   |
+| Video background           | `<Video>` component                           | `expo-av`                                 |
+| Web Speech API             | `expo-speech`                                 | `expo-speech`                             |
+| Web Audio API              | `expo-av` (Audio)                             | `expo-av`                                 |
+| Web Share API              | `Share` API                                   | React Native built-in                     |
 
 ---
 
@@ -127,15 +127,15 @@ ElNinoApp/
 
 ## 6. Roadmap de migración
 
-| Fase | Tarea | Duración estimada |
-|------|-------|-------------------|
-| 1 | Setup Expo + Supabase + Auth | 1 día |
-| 2 | Migrar gamification (XP, niveles, misiones) | 2 días |
-| 3 | Migrar galería (cámara, storage, lightbox) | 2 días |
-| 4 | Migrar chat (realtime, notificaciones push) | 2 días |
-| 5 | Migrar perfil + personalización | 1 día |
-| 6 | Testing en iOS y Android | 2 días |
-| 7 | Publicación en stores | 1-2 días |
+| Fase | Tarea                                       | Duración estimada |
+| ---- | ------------------------------------------- | ----------------- |
+| 1    | Setup Expo + Supabase + Auth                | 1 día             |
+| 2    | Migrar gamification (XP, niveles, misiones) | 2 días            |
+| 3    | Migrar galería (cámara, storage, lightbox)  | 2 días            |
+| 4    | Migrar chat (realtime, notificaciones push) | 2 días            |
+| 5    | Migrar perfil + personalización             | 1 día             |
+| 6    | Testing en iOS y Android                    | 2 días            |
+| 7    | Publicación en stores                       | 1-2 días          |
 
 **Total estimado: 10-12 días de desarrollo**
 
@@ -146,6 +146,7 @@ ElNinoApp/
 ### Expo SDK vs bare workflow
 
 **Recomendación: Expo SDK (managed)**
+
 - Suficiente para esta app (no necesita código nativo custom)
 - OTA updates son críticos para una app en evolución
 - EAS Build compila sin Mac local
@@ -153,6 +154,7 @@ ElNinoApp/
 ### Navegación
 
 **Recomendación: Expo Router (file-based)**
+
 - Sistema de rutas basado en archivos (como Next.js)
 - Deep linking automático
 - Transiciones nativas por defecto
@@ -160,6 +162,7 @@ ElNinoApp/
 ### Estado global
 
 **Recomendación: Zustand**
+
 - Más ligero que Redux
 - Persistencia automática con `zustand/middleware`
 - Perfecto para gamificación offline-first
@@ -175,5 +178,5 @@ ElNinoApp/
 
 ---
 
-*Documento creado por Manuel Casimiro Carrasco, Desarrollador Web*
-*Plataforma El Niño — 2026*
+_Documento creado por Manuel Casimiro Carrasco, Desarrollador Web_
+_Plataforma El Niño — 2026_

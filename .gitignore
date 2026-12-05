@@ -7,6 +7,5 @@ Thumbs.db
 videos/
 .vscode/
 .node/
-package-lock.json
 *.jfif
 src/js/config/env.js

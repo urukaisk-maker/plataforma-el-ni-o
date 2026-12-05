@@ -17,12 +17,12 @@ Los profesores crean lecciones con el editor de bloques. Los contenidos se publi
 
 ## 2. Modelo de Regalias
 
-| Tipo de contenido | Precio | Regalia autor | Plataforma |
-|-------------------|--------|--------------|------------|
-| Gratuito (CC BY) | 0 EUR | 0 EUR | 0 EUR |
-| Premium basico | 2.99 EUR | 2.10 EUR (70%) | 0.89 EUR (30%) |
-| Premium avanzado | 9.99 EUR | 7.00 EUR (70%) | 2.99 EUR (30%) |
-| Pack colegio | 49 EUR | 34.30 EUR (70%) | 14.70 EUR (30%) |
+| Tipo de contenido | Precio   | Regalia autor   | Plataforma      |
+| ----------------- | -------- | --------------- | --------------- |
+| Gratuito (CC BY)  | 0 EUR    | 0 EUR           | 0 EUR           |
+| Premium basico    | 2.99 EUR | 2.10 EUR (70%)  | 0.89 EUR (30%)  |
+| Premium avanzado  | 9.99 EUR | 7.00 EUR (70%)  | 2.99 EUR (30%)  |
+| Pack colegio      | 49 EUR   | 34.30 EUR (70%) | 14.70 EUR (30%) |
 
 ---
 
@@ -30,15 +30,16 @@ Los profesores crean lecciones con el editor de bloques. Los contenidos se publi
 
 Los profesores acumulan puntos de reputacion:
 
-| Accion | Puntos |
-|--------|--------|
-| Publicar una leccion | +10 |
-| Obtener 5 estrellas | +25 |
-| Ser descargado 100 veces | +50 |
-| Responder un comentario | +5 |
-| Ser reportado (validado) | -100 |
+| Accion                   | Puntos |
+| ------------------------ | ------ |
+| Publicar una leccion     | +10    |
+| Obtener 5 estrellas      | +25    |
+| Ser descargado 100 veces | +50    |
+| Responder un comentario  | +5     |
+| Ser reportado (validado) | -100   |
 
 **Niveles de reputacion:**
+
 - Bronce: 0-99 puntos
 - Plata: 100-499 puntos
 - Oro: 500-1999 puntos
@@ -76,14 +77,15 @@ O Rechazado → Feedback al autor
 
 ## 5. Sistema de Reportes
 
-| Motivo de reporte | Accion automatica |
-|-------------------|-------------------|
-| Contenido inapropiado | Ocultar temporalmente |
-| Informacion incorrecta | Etiqueta "en revision" |
-| Derechos de autor | Suspender inmediatamente |
-| Spam | Eliminar + advertencia |
+| Motivo de reporte      | Accion automatica        |
+| ---------------------- | ------------------------ |
+| Contenido inapropiado  | Ocultar temporalmente    |
+| Informacion incorrecta | Etiqueta "en revision"   |
+| Derechos de autor      | Suspender inmediatamente |
+| Spam                   | Eliminar + advertencia   |
 
 **Proceso:**
+
 1. Usuario reporta con motivo
 2. Sistema oculta temporalmente (si >= 3 reportes)
 3. Moderador revisa en 48h
@@ -141,16 +143,16 @@ CREATE TABLE marketplace_reports (
 
 ## 7. Roadmap de Implementacion
 
-| Fase | Tarea | Tiempo |
-|------|-------|--------|
-| 1 | Backend: tablas SQL + API REST | 16h |
-| 2 | Integracion pagos (Stripe) | 8h |
-| 3 | Sistema de revision peer-to-peer | 12h |
-| 4 | Panel de autor (analytics, regalias) | 10h |
-| 5 | Moderacion y reportes | 8h |
-| **Total** | | **~54h** |
+| Fase      | Tarea                                | Tiempo   |
+| --------- | ------------------------------------ | -------- |
+| 1         | Backend: tablas SQL + API REST       | 16h      |
+| 2         | Integracion pagos (Stripe)           | 8h       |
+| 3         | Sistema de revision peer-to-peer     | 12h      |
+| 4         | Panel de autor (analytics, regalias) | 10h      |
+| 5         | Moderacion y reportes                | 8h       |
+| **Total** |                                      | **~54h** |
 
 ---
 
-*Documento creado por Manuel Casimiro Carrasco, Desarrollador Web*
-*Plataforma El Nino -- 2026*
+_Documento creado por Manuel Casimiro Carrasco, Desarrollador Web_
+_Plataforma El Nino -- 2026_

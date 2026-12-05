@@ -12,15 +12,15 @@ Definir una hoja de ruta técnica para migrar de `localStorage` (solo frontend) 
 
 ## 2. Requisitos funcionales futuros
 
-| Requisito | Prioridad | Complejidad |
-|-----------|-----------|-------------|
-| Persistencia real de datos (progreso, fotos, chat) | Alta | Media |
-| Autenticación de usuarios (familia) | Alta | Media |
-| Sincronización offline → online | Alta | Alta |
-| Chat en tiempo real | Media | Alta |
-| Subida de fotos a storage | Media | Media |
-| Leaderboard global | Baja | Baja |
-| Notificaciones push | Baja | Media |
+| Requisito                                          | Prioridad | Complejidad |
+| -------------------------------------------------- | --------- | ----------- |
+| Persistencia real de datos (progreso, fotos, chat) | Alta      | Media       |
+| Autenticación de usuarios (familia)                | Alta      | Media       |
+| Sincronización offline → online                    | Alta      | Alta        |
+| Chat en tiempo real                                | Media     | Alta        |
+| Subida de fotos a storage                          | Media     | Media       |
+| Leaderboard global                                 | Baja      | Baja        |
+| Notificaciones push                                | Baja      | Media       |
 
 ---
 
@@ -29,6 +29,7 @@ Definir una hoja de ruta técnica para migrar de `localStorage` (solo frontend) 
 ### 3.1 Supabase (PostgreSQL + Auth + Storage)
 
 **Pros**
+
 - Open source, puede autoalojarse
 - PostgreSQL relacional: bueno para gamificación con relaciones complejas
 - Auth integrado (magic links, OAuth)
@@ -37,14 +38,16 @@ Definir una hoja de ruta técnica para migrar de `localStorage` (solo frontend) 
 - Generosa capa gratuita
 
 **Contras**
+
 - Más complejo que Firebase para setups simples
 - Requiere conocimientos de SQL/PostgreSQL
 
 **Coste estimado (arranque)**
-| Plan | Precio | Límite |
-|------|--------|--------|
-| Gratuito | $0 | 500MB DB, 1GB storage, 50K usuarios/mes |
-| Pro | $25/mes | 8GB DB, 100GB storage |
+
+| Plan     | Precio  | Límite                                  |
+| -------- | ------- | --------------------------------------- |
+| Gratuito | $0      | 500MB DB, 1GB storage, 50K usuarios/mes |
+| Pro      | $25/mes | 8GB DB, 100GB storage                   |
 
 **Veredicto**: **Opción recomendada** para esta plataforma. PostgreSQL permite consultas complejas de gamificación y el realtime es nativo.
 
@@ -53,21 +56,24 @@ Definir una hoja de ruta técnica para migrar de `localStorage` (solo frontend) 
 ### 3.2 Firebase (Firestore + Auth + Storage)
 
 **Pros**
+
 - SDK muy maduro para web
 - Firestore es NoSQL documental: rápido para desarrollo
 - Hosting integrado con Netlify/Vercel
 - Cloud Functions serverless
 
 **Contras**
+
 - Vendor lock-in (Google)
 - Firestore tiene límites de complejidad en queries
 - Precio puede escalar rápido con lecturas frecuentes
 
 **Coste estimado (arranque)**
-| Plan | Precio | Límite |
-|------|--------|--------|
-| Spark | $0 | 1GB storage, 50K lecturas/día |
-| Blaze | Pay-as-you-go | ~$0.06/100K lecturas |
+
+| Plan  | Precio        | Límite                        |
+| ----- | ------------- | ----------------------------- |
+| Spark | $0            | 1GB storage, 50K lecturas/día |
+| Blaze | Pay-as-you-go | ~$0.06/100K lecturas          |
 
 **Veredicto**: Buena opción si se prioriza velocidad de desarrollo sobre flexibilidad de consultas.
 
@@ -76,11 +82,13 @@ Definir una hoja de ruta técnica para migrar de `localStorage` (solo frontend) 
 ### 3.3 PocketBase (SQLite autoalojado)
 
 **Pros**
+
 - Un solo ejecutable, sin dependencias externas
 - Auth, DB, storage y realtime en uno
 - Ideal para autoalojamiento en VPS barato (~$5/mes)
 
 **Contras**
+
 - SQLite no escala a múltiples servidores
 - Comunidad más pequeña
 - Menos maduro que Supabase/Firebase
@@ -94,11 +102,13 @@ Definir una hoja de ruta técnica para migrar de `localStorage` (solo frontend) 
 ### 3.4 Appwrite
 
 **Pros**
+
 - Open source, autoalojable o cloud
 - Alternativa directa a Firebase
 - Buena documentación
 
 **Contras**
+
 - Comunidad menor que Supabase
 - Algunas features aún en beta
 
@@ -203,12 +213,12 @@ GET /api/v1/photos               → Galería pública reciente
 
 ### 7.1 Opciones evaluadas
 
-| Opción | Implementación | Ingreso estimado |
-|--------|---------------|------------------|
-| Buy Me a Coffee / Ko-fi | Enlace externo en footer | Variable (donaciones) |
-| Afiliados Amazon (gaming) | Links en zona YouTube/Películas | 1-4% por compra |
-| Patreon / suscripción | Contenido exclusivo (fondos, avatares) | $3-10/mes por suscriptor |
-| Publicidad no invasiva | Banner sutil en footer | Bajo (~$1-5 CPM) |
+| Opción                    | Implementación                         | Ingreso estimado         |
+| ------------------------- | -------------------------------------- | ------------------------ |
+| Buy Me a Coffee / Ko-fi   | Enlace externo en footer               | Variable (donaciones)    |
+| Afiliados Amazon (gaming) | Links en zona YouTube/Películas        | 1-4% por compra          |
+| Patreon / suscripción     | Contenido exclusivo (fondos, avatares) | $3-10/mes por suscriptor |
+| Publicidad no invasiva    | Banner sutil en footer                 | Bajo (~$1-5 CPM)         |
 
 ### 7.2 Recomendación
 
@@ -229,5 +239,5 @@ GET /api/v1/photos               → Galería pública reciente
 
 ---
 
-*Documento creado por Manuel Casimiro Carrasco, Desarrollador Web*
-*Plataforma El Niño — 2026*
+_Documento creado por Manuel Casimiro Carrasco, Desarrollador Web_
+_Plataforma El Niño — 2026_

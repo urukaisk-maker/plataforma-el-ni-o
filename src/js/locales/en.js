@@ -43,8 +43,8 @@ export default {
     listenSong: 'Listen to song',
   },
   missions: {
-    daily: 'Today\'s challenges',
-    weekly: 'This week\'s challenges',
+    daily: "Today's challenges",
+    weekly: "This week's challenges",
     completed: 'Completed',
     pending: 'Pending',
     claim: 'Claim',
@@ -70,7 +70,7 @@ export default {
     send: 'Send',
     voice: 'Speak',
     online: 'Online',
-    welcome: 'Hi! I\'m {{name}}, your personal tutor. I can help with math, history, science or just cheer you up.',
+    welcome: "Hi! I'm {{name}}, your personal tutor. I can help with math, history, science or just cheer you up.",
     typing: 'Typing...',
   },
   stories: {
