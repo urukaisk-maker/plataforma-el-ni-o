@@ -1,0 +1,19 @@
+PUENTE TEMPORAL GARUDA — qué es esto
+=====================================
+
+Esto NO es el proyecto Urukais KLick. Es solo el puente para que el zip
+llegue a tu PC con Garuda sin depender de la descarga de la vista previa.
+
+Contenido:
+- urukais-web-automation-garuda.zip : el proyecto bueno completo
+  (repo correcto: https://github.com/urukaisk-maker/urukais-web-automation)
+- bajar-e-instalar.sh : lo descomprime, lo copia a tu clon
+  ~/proyectos/urukais-klick, sube la rama a GitHub (con PR) e instala la web.
+
+En tu Garuda, ejecuta UN comando:
+
+cd /tmp && rm -rf puente && git clone --depth 1 -b arena/58e00e2e-plataforma-el-ni-o --filter=blob:none --sparse https://github.com/urukaisk-maker/plataforma-el-ni-o.git puente && cd puente && git sparse-checkout set puente-garuda && bash puente-garuda/bajar-e-instalar.sh
+
+(Si tu clon está en otra ruta: bash puente-garuda/bajar-e-instalar.sh /ruta/a/tu/clon)
+
+Cuando funcione, esta carpeta puente se puede borrar: /tmp/puente
