@@ -159,6 +159,13 @@ npm run test:coverage
 4. **Certificaciones**: Auditoría externa, COPPA Safe Harbor, GDPR-K completo
 5. **Marketing**: TikTok Educativo por país (MX → CO → AR → BR → ES)
 
+## ⚡ Urukais KLick (anime-futurista)
+
+Herramientas de automatización web con diseño anime y futurista, en [`urukais-klick/`](urukais-klick/): generador de proyectos, auditor, optimizador de imágenes, pipeline de despliegue, generador de componentes, gestor de contenido Markdown, monitor de sitios e informes para clientes — en versión web (100% en el navegador) y en scripts Node.js (`scripts/`).
+
+- 📖 **Instrucciones completas paso a paso:** [`urukais-klick/INSTRUCCIONES.md`](urukais-klick/INSTRUCCIONES.md)
+- 🌐 **Probar la web:** `cd urukais-klick && npm start` → http://localhost:3000
+
 ## Créditos
 
 Desarrollado por **Manuel Casimiro Carrasco** — 2026
