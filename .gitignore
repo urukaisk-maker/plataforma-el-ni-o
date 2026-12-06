@@ -9,3 +9,7 @@ videos/
 .node/
 *.jfif
 src/js/config/env.js
+
+# Paquetes de descarga locales (generados)
+urukais-klick-garuda.zip
+urukais-klick-garuda.tar.gz
