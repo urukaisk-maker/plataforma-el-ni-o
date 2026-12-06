@@ -10,6 +10,7 @@ videos/
 *.jfif
 src/js/config/env.js
 
-# Paquetes de descarga locales (generados)
-urukais-klick-garuda.zip
-urukais-klick-garuda.tar.gz
+# Repo correcto clonado en local + paquetes de descarga (no pertenecen a este repo)
+/urukais-web-automation/
+urukais-web-automation-garuda.zip
+urukais-web-automation-garuda.tar.gz
